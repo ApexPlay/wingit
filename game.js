@@ -1,5 +1,6 @@
 (function () {
 'use strict';
+var VERSION = '1.0';
 var KEY = 'wingit.v1';
 var TIERS = [
   { name: 'Miss', score: 0, emoji: '❌' },
@@ -178,6 +179,7 @@ function fitCard(box) {
 }
 
 function renderStart() {
+  $('version').textContent = 'Version ' + VERSION;
   $('stats').textContent = 'Best ' + feet(state.stats.best) + '  ·  Very rare found ' + state.blanks.length;
   $('sound').setAttribute('aria-pressed', String(state.sound));
 }
