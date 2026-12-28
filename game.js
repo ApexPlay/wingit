@@ -129,6 +129,7 @@ function show(id) {
 function ground() {
   var a = $('app').getBoundingClientRect(), f = $('flight').getBoundingClientRect();
   world.style.setProperty('--floor', Math.max(0, a.bottom - f.bottom) + 'px');
+  world.style.setProperty('--air', f.height + 'px');
 }
 if (window.ResizeObserver) new ResizeObserver(ground).observe($('flight'));
 window.addEventListener('resize', ground);
@@ -317,6 +318,7 @@ function setAlt(n, ms, delay) {
   world.style.setProperty('--ms', (ms || 0) + 'ms');
   world.style.setProperty('--delay', (ms && delay || 0) + 'ms');
   world.style.setProperty('--alt', n);
+  document.body.classList.toggle('night', n >= 155);
 }
 
 /* ---------- reveal ---------- */

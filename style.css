@@ -12,6 +12,12 @@ body{background:var(--sky);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
 #world{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--sky);--alt:0;--floor:0px}
 .tint{position:absolute;inset:0;background:#CFEAF2;opacity:calc((var(--alt) - 10)/45)}
 #tint2{background:#8FC1EC;opacity:calc((var(--alt) - 80)/50)}
+#tint3{background:#7A5C9E;opacity:calc((var(--alt) - 140)/20)}
+#tint4{background:#141C46;opacity:calc((var(--alt) - 160)/24)}
+#stars{background:none;opacity:calc((var(--alt) - 150)/30)}
+/* things to meet on the way up: level with --f of the flight area when the height is --at */
+.thing{position:absolute;bottom:calc(var(--at)*var(--u) + var(--air,0px)*var(--f));left:var(--x);width:var(--w)}
+.balloon,.plane{overflow:visible}
 #back,#land{position:absolute;left:0;right:0;bottom:var(--floor);height:0;will-change:transform}
 #back{transform:translateY(calc(var(--alt)*var(--u)*.5))}
 #land{transform:translateY(calc(var(--alt)*var(--u)))}
@@ -39,6 +45,9 @@ body{background:var(--sky);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
 .wind i:nth-child(2){top:54%;right:14%;width:100%}
 .wind i:nth-child(3){top:76%;width:55%}
 #gain{position:absolute;left:calc(34% + var(--bw)/2 + 10px);top:calc(52% - 16px);background:var(--hill);color:#fff;border:2px solid #fff;border-radius:999px;padding:2px 12px;font:700 18px var(--round)}
+/* dark sky: a glow keeps dark birds visible, and focus rings turn white */
+.night #flyer::before{content:"";position:absolute;inset:-6% 0;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,0))}
+.night #dock :focus-visible,.night #recap .actions :focus-visible{outline-color:#fff;box-shadow:0 0 0 5px var(--ink)}
 .on-start #flight{flex:1 0 130px}
 .on-start #flyer{top:auto;bottom:40px;left:50%;--bw:150px;margin:0 0 0 -75px}
 .on-recap #flight{flex:0 0 150px}
@@ -171,6 +180,7 @@ dialog::backdrop{background:rgba(42,31,61,.6)}
 @keyframes gust{from{transform:translateX(20px);opacity:0}30%{opacity:.85}to{transform:translateX(-44px);opacity:0}}
 @keyframes slide{to{transform:translateX(-480px)}}
 @keyframes drift{from{transform:translateX(100vw)}to{transform:translateX(-170px)}}
+@keyframes float{from{transform:translate(-5px,-6px)}to{transform:translate(5px,6px)}}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes hop{50%{transform:translateY(-6px)}}
@@ -190,6 +200,8 @@ dialog::backdrop{background:rgba(42,31,61,.6)}
   .town{animation:slide 6s linear infinite}
   .hedge{animation:slide 3s linear infinite}
   .cloud{left:0;animation:drift calc(var(--t)/2.5) linear calc(var(--d)/2.5) infinite}
+  .balloon{animation:float 5s ease-in-out var(--d,0s) infinite alternate}
+  .plane{left:0;animation:drift 20s linear -7s infinite}
   #back,#land,.tint{transition-property:transform,opacity;transition-duration:var(--ms);transition-delay:var(--delay);transition-timing-function:cubic-bezier(.2,.7,.2,1)}
   #world.snap #back,#world.snap #land,#world.snap .tint{transition:none}
   #gain,#tier:not(.wait){animation:pop .16s ease-out}
@@ -201,4 +213,4 @@ dialog::backdrop{background:rgba(42,31,61,.6)}
   #flyer .near,#flyer .far{animation:waft .7s ease-in-out infinite alternate}
 }
 body.away #app *{animation-play-state:paused!important}
-body.boxed .strip,body.boxed .cloud,body.boxed .bob,body.boxed #flyer .bird,body.boxed .wind i{animation-play-state:paused!important}
+body.boxed .strip,body.boxed .cloud,body.boxed .bob,body.boxed #flyer .bird,body.boxed .thing,body.boxed .wind i{animation-play-state:paused!important}
