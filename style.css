@@ -32,12 +32,20 @@ body{background:var(--sky);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
 .bird .near{color:var(--near)}
 .bird .far{color:var(--farc);left:7%}
 .near,.far{transform:rotate(12deg)}
+/* in play: a bigger bird, capped by the room above the dock */
+.on-round #flight{--bw:min(140px,calc((var(--vvh,100dvh) - var(--dock) - 44px)*.9))}
+.wind{display:none;position:absolute;right:88%;top:0;width:44%;height:100%}
+.wind i{position:absolute;right:0;top:30%;width:70%;height:3px;border-radius:3px;background:#fff;opacity:0}
+.wind i:nth-child(2){top:54%;right:14%;width:100%}
+.wind i:nth-child(3){top:76%;width:55%}
 #gain{position:absolute;left:calc(34% + var(--bw)/2 + 10px);top:calc(52% - 16px);background:var(--hill);color:#fff;border:2px solid #fff;border-radius:999px;padding:2px 12px;font:700 18px var(--round)}
 .on-start #flight{flex:1 0 130px}
 .on-start #flyer{top:auto;bottom:40px;left:50%;--bw:150px;margin:0 0 0 -75px}
 .on-recap #flight{flex:0 0 150px}
 .on-recap #flyer{left:50%}
+@media(max-height:500px){.on-start #flyer{--sw:6px;--bw:120px;margin-left:-60px;bottom:24px}}
 @media(min-width:900px) and (min-height:600px){
+  .on-round #flight{--bw:260px}
   .on-start #flyer{--bw:240px;margin-left:-120px}
   .on-recap #flight{flex-basis:260px}
 }
@@ -156,8 +164,11 @@ dialog{border:2px solid var(--ink);border-radius:14px;max-width:min(440px,calc(1
 dialog p{margin:8px 0}
 dialog::backdrop{background:rgba(42,31,61,.6)}
 
-@keyframes flap{from{transform:rotate(12deg) scaleY(1)}to{transform:rotate(-14deg) scaleY(-.8)}}
-@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+@keyframes flap{from{transform:rotate(16deg) scaleY(1.05)}to{transform:rotate(-18deg) scaleY(-.9)}}
+@keyframes waft{from{transform:rotate(12deg) scaleY(1)}to{transform:rotate(4deg) scaleY(.65)}}
+@keyframes swoop{from{transform:translate(-8px,calc(var(--sw,16px)*-1))}to{transform:translate(10px,var(--sw,16px))}}
+@keyframes pitch{from{transform:rotate(7deg)}to{transform:rotate(-8deg)}}
+@keyframes gust{from{transform:translateX(20px);opacity:0}30%{opacity:.85}to{transform:translateX(-44px);opacity:0}}
 @keyframes slide{to{transform:translateX(-480px)}}
 @keyframes drift{from{transform:translateX(100vw)}to{transform:translateX(-170px)}}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
@@ -165,14 +176,20 @@ dialog::backdrop{background:rgba(42,31,61,.6)}
 @keyframes hop{50%{transform:translateY(-6px)}}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media(prefers-reduced-motion:no-preference){
-  .near,.far{animation:flap var(--f) ease-in-out infinite alternate;will-change:transform}
+  .near,.far{animation:flap max(var(--f),.2s) ease-in-out infinite alternate;will-change:transform}
   .far{animation-delay:-.05s}
   .still .near,.still .far{animation:none;will-change:auto}
-  .bob{animation:bob 1.4s ease-in-out infinite alternate}
-  .hills{animation:slide 60s linear infinite}
-  .town{animation:slide 16s linear infinite}
-  .hedge{animation:slide 8s linear infinite}
-  .cloud{left:0;animation:drift var(--t) linear var(--d) infinite}
+  .bob{animation:swoop 1.2s ease-in-out infinite alternate}
+  /* a quarter beat off the swoop: nose up on the climb, down in the dive */
+  #flyer .bird{animation:pitch 1.2s ease-in-out -1.8s infinite alternate}
+  .on-round .wind{display:block}
+  .wind i{animation:gust .7s linear infinite}
+  .wind i:nth-child(2){animation-duration:.9s;animation-delay:-.45s}
+  .wind i:nth-child(3){animation-duration:.8s;animation-delay:-.2s}
+  .hills{animation:slide 24s linear infinite}
+  .town{animation:slide 6s linear infinite}
+  .hedge{animation:slide 3s linear infinite}
+  .cloud{left:0;animation:drift calc(var(--t)/2.5) linear calc(var(--d)/2.5) infinite}
   #back,#land,.tint{transition-property:transform,opacity;transition-duration:var(--ms);transition-delay:var(--delay);transition-timing-function:cubic-bezier(.2,.7,.2,1)}
   #world.snap #back,#world.snap #land,#world.snap .tint{transition:none}
   #gain,#tier:not(.wait){animation:pop .16s ease-out}
@@ -180,5 +197,8 @@ dialog::backdrop{background:rgba(42,31,61,.6)}
   .hop{animation:hop .25s}
   .shake{animation:shake .25s}
 }
+@media(prefers-reduced-motion:reduce){
+  #flyer .near,#flyer .far{animation:waft .7s ease-in-out infinite alternate}
+}
 body.away #app *{animation-play-state:paused!important}
-body.boxed .strip,body.boxed .cloud{animation-play-state:paused!important}
+body.boxed .strip,body.boxed .cloud,body.boxed .bob,body.boxed #flyer .bird,body.boxed .wind i{animation-play-state:paused!important}
