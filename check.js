@@ -1,0 +1,202 @@
+// Development checks (DESIGN.md section 11).
+//   node check.js           everything
+//   node check.js places    per-prompt checks on bank/places.js only
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+var Match = require('./match.js');
+var Deck = require('./deck.js');
+
+var SIZES = { places: 14, science: 11, past: 7, culture: 9, play: 8 };
+var DOMAINS = Object.keys(SIZES);
+var SHARES = [15, 25, 25, 20, 15];
+
+var errors = [];
+var warnings = [];
+
+function fail(where, what) {
+  errors.push(where + ': ' + what);
+}
+
+function ok(condition, where, what) {
+  if (!condition) fail(where, what);
+}
+
+var only = process.argv[2];
+if (only && DOMAINS.indexOf(only) < 0) {
+  console.error('Unknown domain "' + only + '". Use one of: ' + DOMAINS.join(', '));
+  process.exit(2);
+}
+
+var sandbox = { window: {} };
+vm.createContext(sandbox);
+function load(file) {
+  try {
+    vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), sandbox, { filename: file });
+  } catch (e) {
+    fail(file, e.code === 'ENOENT' ? 'file is missing' : String(e.stack || e).split('\n').slice(0, 5).join('\n'));
+  }
+}
+
+load('decoys.js');
+(only ? [only] : DOMAINS).forEach(function (d) {
+  var before = (sandbox.window.BANK || []).length;
+  load('bank/' + d + '.js');
+  (sandbox.window.BANK || []).slice(before).forEach(function (p) {
+    ok(p && p.d === d, 'bank/' + d + '.js', (p && p.id) + ' has d "' + (p && p.d) + '"');
+  });
+});
+
+var bank = sandbox.window.BANK || [];
+var decoys = sandbox.window.DECOYS || [];
+ok(bank.length > 0, 'bank', 'no prompts loaded');
+
+function entries(p) {
+  var out = [];
+  Object.keys(p.a).forEach(function (tier) {
+    p.a[tier].forEach(function (text) {
+      out.push({ tier: Number(tier), names: text.split('|') });
+    });
+  });
+  return out;
+}
+
+var ids = new Set();
+var sound = [];
+
+// Shape of each prompt. Only well-formed ones go on to the matching checks.
+bank.forEach(function (p, index) {
+  var id = (p && p.id) || 'prompt #' + index;
+  if (!p || typeof p !== 'object') return fail(id, 'not an object');
+  ok(p.id, id, 'id is missing');
+  ok(!ids.has(p.id), id, 'duplicate id');
+  ids.add(p.id);
+  ['d', 'q', 'rule', 'src', 'asOf'].forEach(function (f) {
+    ok(typeof p[f] === 'string' && p[f].trim(), id, f + ' is missing');
+  });
+  var shaped = p.a && typeof p.a === 'object' && Object.keys(p.a).every(function (tier) {
+    return Array.isArray(p.a[tier]) && p.a[tier].every(function (t) { return typeof t === 'string'; });
+  });
+  if (!shaped) return fail(id, 'a must be {1:[...], ..., 5:[...]} of strings');
+  Object.keys(p.a).forEach(function (tier) {
+    ok(/^[1-5]$/.test(tier), id, 'unknown tier ' + tier);
+  });
+  for (var tier = 1; tier <= 5; tier++) {
+    ok(p.a[tier] && p.a[tier].length, id, 'tier ' + tier + ' is empty');
+  }
+  var total = entries(p).length;
+  ok(p.count === total, id, 'count is ' + p.count + ' but there are ' + total + ' entries');
+  if (total >= 12) {
+    SHARES.forEach(function (target, i) {
+      var share = 100 * ((p.a[i + 1] || []).length) / total;
+      if (Math.abs(share - target) > 10) {
+        warnings.push(id + ': tier ' + (i + 1) + ' is ' + Math.round(share) + '% (target ' + target + '% +/- 10)');
+      }
+    });
+  }
+  sound.push(p);
+});
+
+// Matching, one prompt at a time.
+sound.forEach(function (p) {
+  var owner = new Map();
+  entries(p).forEach(function (e, n) {
+    e.names.forEach(function (name) {
+      var k = Match.key(name);
+      if (!k) return fail(p.id, 'empty name or alias in "' + e.names.join('|') + '"');
+      if (owner.has(k) && owner.get(k) !== n) fail(p.id, '"' + name + '" maps to two entries');
+      owner.set(k, n);
+    });
+  });
+  ['ask', 'no'].forEach(function (table) {
+    Object.keys(p[table] || {}).forEach(function (word) {
+      ok(Match.norm(word) === word, p.id, table + ' key "' + word + '" is not in norm form ("' + Match.norm(word) + '")');
+      ok(!owner.has(Match.key(word)), p.id, table + ' key "' + word + '" is also an answer');
+      ok(typeof p[table][word] === 'string' && p[table][word].trim(), p.id, table + ' key "' + word + '" has no message');
+    });
+  });
+  entries(p).forEach(function (e) {
+    e.names.forEach(function (name) {
+      var r = Match.match(p, name, bank, decoys);
+      ok(r.type === 'hit' && r.name === e.names[0] && r.tier === e.tier, p.id,
+        '"' + name + '" does not round-trip to "' + e.names[0] + '" (got ' + r.type + ' ' + (r.name || r.message || '') + ')');
+    });
+  });
+
+  var outside = new Set(decoys);
+  sound.forEach(function (other) {
+    if (other !== p) {
+      entries(other).forEach(function (e) { e.names.forEach(function (name) { outside.add(name); }); });
+    }
+  });
+  outside.forEach(function (text) {
+    if (owner.has(Match.key(text))) return;
+    var r = Match.match(p, text, bank, decoys);
+    ok(r.type !== 'hit', p.id, '"' + text + '" is not an answer but hits ' + r.name);
+  });
+});
+
+// Fixed cases, each run when its prompt is loaded.
+function fixed(id, text, type, name) {
+  var p = sound.find(function (x) { return x.id === id; });
+  if (!p) return;
+  var r = Match.match(p, text, bank, decoys);
+  var good = type === 'not-hit' ? r.type !== 'hit' : r.type === type && (!name || Match.key(r.name) === Match.key(name));
+  ok(good, id, '"' + text + '" should be ' + type + (name ? ' ' + name : '') + ', got ' + r.type + ' ' + (r.name || ''));
+}
+
+fixed('landlocked-africa', 'zambai', 'hit', 'Zambia');
+fixed('landlocked-africa', 'gambia', 'not-hit');
+fixed('landlocked-africa', 'chda', 'not-hit');
+fixed('equator', 'sao tome', 'hit');
+fixed('presidents', 'bush', 'ask');
+fixed('star-wars', 'the empire strikes back', 'hit');
+fixed('star-wars', 'empire strikes back', 'hit');
+var amino = sound.find(function (p) { return p.id === 'amino-acids'; });
+if (amino) {
+  var a = Match.match(amino, 'glutamine', bank, decoys);
+  var b = Match.match(amino, 'glutamic acid', bank, decoys);
+  ok(a.type === 'hit' && b.type === 'hit' && a.name !== b.name, amino.id, 'glutamine and glutamic acid must be two entries');
+}
+
+// Whole bank and deck.
+if (!only) {
+  ['landlocked-africa', 'equator', 'presidents', 'star-wars', 'amino-acids'].forEach(function (id) {
+    ok(ids.has(id), 'bank', 'prompt "' + id + '" (used by a fixed case) is missing');
+  });
+  ok(bank.length === 49, 'bank', 'expected 49 prompts, got ' + bank.length);
+  DOMAINS.forEach(function (d) {
+    var n = bank.filter(function (p) { return p && p.d === d; }).length;
+    ok(n === SIZES[d], 'bank', d + ' should have ' + SIZES[d] + ' prompts, has ' + n);
+  });
+
+  if (bank.length >= 49) {
+    var list = function (hand) { return hand.map(function (p) { return p.id; }).join(); };
+    var morning = Deck.dayNumber(new Date(2027, 2, 14, 0, 5));
+    var night = Deck.dayNumber(new Date(2027, 2, 14, 23, 55));
+    ok(morning === night && list(Deck.daily(bank, morning)) === list(Deck.daily(bank.slice(), night)),
+      'deck', 'same date does not give the same hand');
+    for (var cycle = 0; cycle < 60; cycle++) {
+      var seen = new Set();
+      for (var slot = 0; slot < 7; slot++) {
+        var hand = Deck.daily(bank, cycle * 7 + slot);
+        var where = 'deck cycle ' + cycle + ' hand ' + slot;
+        ok(hand.length === 7, where, 'has ' + hand.length + ' prompts');
+        ok(new Set(hand.map(function (p) { return p.d; })).size >= 4, where, 'has fewer than 4 domains');
+        hand.forEach(function (p) {
+          ok(!seen.has(p.id), where, p.id + ' repeats within the week');
+          seen.add(p.id);
+        });
+      }
+    }
+  }
+}
+
+warnings.forEach(function (w) { console.log('warn  ' + w); });
+errors.slice(0, 100).forEach(function (e) { console.log('FAIL  ' + e); });
+if (errors.length > 100) console.log('... and ' + (errors.length - 100) + ' more');
+console.log((errors.length ? errors.length + ' failure(s)' : 'OK') + ', ' + warnings.length + ' warning(s), ' +
+  bank.length + ' prompt(s)' + (only ? ' in ' + only : ''));
+process.exitCode = errors.length ? 1 : 0;
