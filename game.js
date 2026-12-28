@@ -2,7 +2,7 @@
 'use strict';
 var KEY = 'wingit.v1';
 var TIERS = [
-  { name: 'Flew Off', birds: 0, score: 0, emoji: '❌' },
+  { name: 'Lost Lift', birds: 0, score: 0, emoji: '❌' },
   { name: 'Backyard Regular', birds: 18, score: 2, emoji: '🏡' },
   { name: 'Hedge Hopper', birds: 14, score: 6, emoji: '🌿' },
   { name: 'Passing Migrant', birds: 8, score: 12, emoji: '🍂' },
@@ -18,6 +18,7 @@ var BIRDS = [
   { id: 'comet', label: 'Comet, a long-tailed show-off', emoji: '🦚' },
   { id: 'waddle', label: 'Waddle, a penguin who got a lift', emoji: '🐧' }
 ];
+var DROP = 10; // units of height a miss costs
 var ROUND_MS = 25000, UNKNOWN = 'Not in our field guide. -5 seconds';
 
 var BANK = window.BANK, DECOYS = window.DECOYS, Match = window.Match, Deck = window.Deck;
@@ -175,6 +176,7 @@ function renderStart() {
 function home() {
   stopClock(); clearTimers();
   run = null; phase = 'idle';
+  setAlt(0, 0);
   renderStart();
   show('start');
 }
@@ -227,6 +229,7 @@ function persist() { if (run && !run.practice) { run.i = run.results.length; sav
 function nextRound() {
   clearTimers();
   if (run.results.length >= 7) return recap();
+  setAlt(altitude(run.results), 0);
   var p = byId[run.order[run.results.length]];
   if (!run.deadline) { run.deadline = Date.now() + ROUND_MS; run.tried = []; persist(); }
   phase = 'answer';
@@ -310,11 +313,24 @@ function finishDaily() {
 }
 function missedAway() {
   record('', 0);
+  setAlt(altitude(run.results), 0);
   if (run.results.length >= 7) return recap();
   phase = 'idle';
   $('count').textContent = run.results.length + ' / 7';
   $('score').textContent = sum(run.results) + ' empty';
   show('wait');
+}
+
+/* ---------- height ---------- */
+// Always worked out from the results, never stored.
+function altitude(results) {
+  return results.reduce(function (a, r) { return Math.max(0, a + (r.tier ? TIERS[r.tier].score : -DROP)); }, 0);
+}
+function setAlt(n, ms) {              // ms 0 = jump
+  var app = $('app');
+  app.classList.toggle('snap', !ms);
+  app.style.setProperty('--ms', (ms || 0) + 'ms');
+  app.style.setProperty('--alt', n);
 }
 
 /* ---------- reveal ---------- */
@@ -345,17 +361,31 @@ function sit(k, animate) {
 }
 
 var current = null; // the result being revealed
+function lift(ms) {                   // safe to call twice
+  var tier = current.tier, scene = $('scene');
+  if (ms) { scene.classList.add('lift'); void scene.getBoundingClientRect(); }
+  setAlt(current.to, ms);
+  scene.style.setProperty('--gain', current.to - current.from);
+  $('glide').className = ms ? (tier ? 'fly' : 'fall') : (tier ? '' : 'down');
+  $('tier').textContent = '';
+  $('tier').appendChild(el('span', '', TIERS[tier].name));
+  if (!ms) return;
+  if (tier) tone(500, 500 + 45 * TIERS[tier].score, ms, 0.05);
+  else tone(600, 200, 500, 0.08);
+}
 function accept(answer, tier) {
   stopClock();
   var p = byId[run.order[run.results.length]];
+  var from = altitude(run.results);
   record(answer, tier);
-  current = { tier: tier };
+  current = { tier: tier, from: from, to: altitude(run.results) };
   phase = 'anim';
   var t = TIERS[tier], empty = tier ? 20 - t.birds : 0;
   $('round').classList.add('reveal');
   $('ask').hidden = true;
   var scene = $('scene');
   scene.className = '';
+  scene.style.setProperty('--gain', 0);
   scene.hidden = false;
   perches.forEach(function (x) { x.classList.remove('full', 'flip', 'land'); x.parentNode.classList.remove('dip'); });
   $('glide').className = '';
@@ -365,7 +395,7 @@ function accept(answer, tier) {
   $('send').textContent = run.results.length === 7 ? 'See your sightings' : 'Next';
   $('caption').hidden = !tier;
   input.value = answer;
-  say((tier ? answer + '. ' : '') + t.name + '. ' + empty + ' of 20 perches empty.');
+  say((tier ? answer + '. ' : '') + t.name + '. ' + empty + ' of 20 perches empty.' + (tier ? ' Your bird climbs.' : ' Your bird drops.'));
   if (tier) {
     var others = (p.a[5] || []).map(function (s) { return s.split('|')[0]; })
       .filter(function (n) { return n !== answer; });
@@ -373,26 +403,28 @@ function accept(answer, tier) {
     while (picks.length < 2 && others.length) picks.push(others.splice(Math.floor(Math.random() * others.length), 1)[0]);
     message(picks.length ? 'Also Lone Wing: ' + picks.join(', ') : '');
   } else {
-    message('Too slow. Your bird flew off.', true);
+    message('Too slow. Your bird dropped.', true);
     scene.classList.add('miss');
   }
 
+  var climb = tier ? 500 + 35 * t.score : 600;
   if (reducedQuery.matches) {
-    if (!tier) scene.classList.add('gone');
     for (var k = 0; k < t.birds; k++) sit(k, false);
     if (tier === 5) scene.classList.add('five');
+    lift(0);
+    $('tier').textContent = '';
     later(400, finishReveal);
     return;
   }
   if (!tier) {
-    $('glide').className = 'away';
-    later(600, finishReveal);
+    later(150, function () { lift(climb); });
+    later(150 + climb, finishReveal);
     return;
   }
   $('glide').className = 'glide';
   if (tier === 5) {
-    later(900, function () { scene.classList.add('five', 'rise'); song(); });
-    later(1300, finishReveal);
+    later(900, function () { scene.classList.add('five', 'rise'); song(); lift(climb); });
+    later(900 + climb, finishReveal);
     return;
   }
   var at = 300;
@@ -401,7 +433,8 @@ function accept(answer, tier) {
     later(at, sit.bind(null, i, true));
   }
   later(at + 70, function () { restart($('glide'), 'look'); });
-  later(at + 520, finishReveal);
+  later(at + 520, function () { lift(climb); });
+  later(at + 520 + climb, finishReveal);
 }
 // Final state of the reveal; also what a skip jumps to.
 function finishReveal() {
@@ -410,11 +443,8 @@ function finishReveal() {
   var tier = current.tier, t = TIERS[tier], scene = $('scene');
   for (var k = 0; k < t.birds; k++) sit(k, false);
   perches.forEach(function (x) { x.classList.remove('land'); });
-  $('glide').className = '';
   if (tier === 5 && !scene.classList.contains('five')) { scene.classList.add('five'); song(); }
-  if (!tier) scene.classList.add('gone');
-  $('tier').textContent = '';
-  $('tier').appendChild(el('span', '', t.name));
+  lift(0);
   $('score').textContent = sum(run.results) + ' empty';
   phase = 'done';
 }
@@ -434,6 +464,25 @@ function mini(birds) {
   var s = svg('svg', { 'class': 'mini', viewBox: '0 0 64 40', 'aria-hidden': 'true' });
   for (var w = 0; w < 4; w++) s.appendChild(svg('path', { d: 'M2 ' + (9 + w * 10) + 'H62' }));
   for (var k = 0; k < birds; k++) s.appendChild(svg('circle', { cx: 8 + (k % 5) * 12, cy: 6 + Math.floor(k / 5) * 10, r: 3 }));
+  return s;
+}
+// Height after each round, on a fixed scale so a better run always looks higher.
+function flightPath(results) {
+  var heights = [0], moves = [];
+  results.forEach(function (r, i) {
+    var h = altitude(results.slice(0, i + 1)), d = h - heights[i];
+    heights.push(h);
+    moves.push(d > 0 ? 'up ' + d : d < 0 ? 'down ' + -d : 'no change');
+  });
+  var s = svg('svg', { viewBox: '0 0 340 110', role: 'img', 'aria-label': 'Flight path: ' + moves.join(', ') });
+  var pts = heights.map(function (h, i) { return [20 + 42 * i, 100 - h / 140 * 62]; });
+  s.appendChild(svg('path', { d: 'M8 102H332', stroke: 'var(--low)', 'stroke-width': 2 }));
+  s.appendChild(svg('polyline', { points: pts.join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  pts.forEach(function (p, i) {
+    s.appendChild(svg('circle', { cx: p[0], cy: p[1], r: 4, fill: i && !results[i - 1].tier ? 'var(--miss)' : 'var(--hill)' }));
+  });
+  var end = pts[pts.length - 1];
+  s.appendChild(svg('use', { href: '#b-' + state.bird, x: end[0] - 18, y: end[1] - 32, width: 36, height: 33 }));
   return s;
 }
 function detail(p, r) {
@@ -459,6 +508,9 @@ function recap() {
   input.blur();
   lastRun = run;
   var total = sum(run.results);
+  setAlt(altitude(run.results), 0);
+  $('path').textContent = '';
+  $('path').appendChild(flightPath(run.results));
   $('total').textContent = total + ' of 140 perches empty';
   $('rank').textContent = rank(total);
   $('shared').textContent = '';

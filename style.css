@@ -1,14 +1,27 @@
 :root{--sky:#FFC98F;--low:#FF9E7A;--panel:#FFFFFF;--sun:#FFE070;--ink:#2A1F3D;--soft:#54405F;--hill:#1F4E5A;--miss:#B0214F;
   --round:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color-scheme:light}
+:root{--u:8px;--alt:0;--gain:0;--ms:0ms}
+@media(min-width:900px){:root{--u:12px}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:var(--sky);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
-body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:33.4%;background:var(--low);z-index:-2}
-#hill{position:fixed;left:0;bottom:0;width:100%;height:48px;fill:var(--hill);z-index:-1}
-body.kb #hill{display:none}
 body.kb #round{padding-top:4px;padding-bottom:0}
 #app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);display:flex;flex-direction:column}
+#world{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#CFEAF2}
+#land{position:absolute;inset:0;transform:translateY(calc(var(--alt)*var(--u)));will-change:transform}
+#land>*{position:absolute;bottom:calc(var(--at)*var(--u))}
+.band{left:0;right:0;height:calc(var(--h)*var(--u))}
+.band.low{background:var(--low)}
+.band.dusk{background:var(--sky)}
+.band.high{background:#FFE3B8}
+.kite{right:3%;width:40px;height:72px}
+.balloon{left:2%;width:56px;height:72px}
+.moon{right:5%;width:64px;height:48px}
+.town{left:0;right:0;height:40px}
+.town svg{display:block}
+.town::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--at)*var(--u));background:#D9774F}
+#hill{left:0;width:100%;height:48px;fill:var(--hill)}
 main{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto}
 section{max-width:640px;margin:0 auto;padding:8px 12px 56px}
 h1,h2,p{margin:0}
@@ -60,19 +73,26 @@ header :focus-visible{outline-color:var(--sun);outline-offset:-3px}
 #answer{flex:1;min-width:0;height:44px;font:18px system-ui,sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:999px;padding:0 16px}
 #send{flex:none;min-width:104px}
 #msg{min-height:40px;margin-top:2px;padding:0 4px;font-size:14px;line-height:1.25;overflow:hidden}
-#msg.bad{color:var(--miss);background:var(--panel);border-radius:14px;padding:2px 10px;min-height:40px}
-#caption{font-size:12px;color:var(--soft);text-align:center}
+#msg:not(:empty){background:var(--panel);border-radius:14px;padding:2px 10px}
+#msg.bad{color:var(--miss)}
+#caption{font-size:12px;color:var(--soft);text-align:center;width:fit-content;margin:0 auto;padding:0 10px;background:var(--panel);border-radius:999px}
+#round{position:relative;padding-right:22px}
+#round .soft{color:var(--ink)}
+#gauge{position:absolute;right:6px;top:8px;bottom:8px;width:4px;border-radius:999px;background:var(--panel)}
+#gauge i{position:absolute;inset:0;transform:translateY(calc(var(--alt)/-140*100%))}
+#gauge i::after{content:"";box-sizing:border-box;position:absolute;left:-4px;bottom:-6px;width:12px;height:12px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}
 
 #scene{padding-top:2px}
-.sky{display:flex;align-items:flex-end;gap:8px;height:46px}
+.sky{display:flex;align-items:flex-end;gap:8px;height:46px;position:relative;z-index:1}
 .perchbird{position:relative;width:56px;height:44px;flex:none}
 #glide{position:absolute;left:4px;bottom:0;transform-origin:50% 100%}
 #disc{position:absolute;left:2px;bottom:0;width:52px;height:52px;border-radius:50%;background:var(--sun);opacity:0}
 #song{position:absolute;right:-12px;top:0;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;opacity:0}
 #said{align-self:center;flex:1;min-width:0;padding-left:8px;font-family:var(--round);font-weight:700;font-size:18px;line-height:1.15;overflow-wrap:anywhere;max-height:44px;overflow:hidden}
-.lines{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;align-items:stretch}
+.lines{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;align-items:stretch;overflow:hidden;margin-top:-14px;padding-top:14px}
+.pole,#wires{transform:translateY(calc(var(--gain)*var(--u)))}
 .pole{position:relative}
-.pole::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:12px;background:var(--ink);border-radius:3px 3px 0 0}
+.pole::before{content:"";position:absolute;left:22px;top:0;bottom:-160px;width:12px;background:var(--ink);border-radius:3px 3px 0 0}
 .pole::after{content:"";position:absolute;left:12px;right:0;top:22px;height:2px;background:var(--ink)}
 .wire{display:flex;height:28px;border-bottom:2px solid var(--ink)}
 .perch{flex:1;display:flex;justify-content:center;align-items:flex-end;position:relative}
@@ -86,10 +106,12 @@ header :focus-visible{outline-color:var(--sun);outline-offset:-3px}
 #tier{height:28px;margin:2px 0;text-align:center;font-size:20px;line-height:28px}
 #scene.miss #wires,#scene.miss .pole{opacity:.4}
 #scene.miss #tier span{color:var(--miss);background:var(--panel);border-radius:999px;padding:1px 14px}
-#scene.gone #glide{opacity:0}
+#glide.down{transform:translateY(96px)}
 #scene.five #disc{opacity:1}
 #scene.five #song{opacity:1}
 
+#path{margin-bottom:10px}
+#path svg{display:block;width:100%;max-width:480px;margin:0 auto}
 #recap .actions,.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #total{font-size:22px}
 #rank{font-size:18px}
@@ -129,7 +151,8 @@ dialog::backdrop{background:rgba(42,31,61,.6)}
 @keyframes dip{50%{transform:translateY(1px)}}
 @keyframes look{30%,70%{transform:scaleX(-1)}}
 @keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-@keyframes away{to{transform:translate(100vw,-30px)}}
+@keyframes fly{50%{transform:translateY(-5px) scaleY(.9)}}
+@keyframes fall{40%{transform:translateY(20px) rotate(-25deg)}to{transform:translateY(96px)}}
 @keyframes hop{50%{transform:translateY(-6px)}}
 @keyframes tilt{30%,70%{transform:rotate(-16deg)}}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -139,7 +162,10 @@ dialog::backdrop{background:rgba(42,31,61,.6)}
   .wire.dip{animation:dip .12s}
   #glide.look{animation:look .45s}
   #scene.five.rise #disc{animation:rise .4s ease-out}
-  #glide.away{animation:away .6s ease-in forwards}
+  #land,#gauge i,#scene.lift .pole,#scene.lift #wires{transition:transform var(--ms) cubic-bezier(.3,0,.2,1)}
+  #app.snap #land,#app.snap #gauge i,#app.snap #scene .pole,#app.snap #scene #wires{transition:none}
+  #glide.fly{animation:fly .3s ease-in-out infinite}
+  #glide.fall{animation:fall .6s ease-in forwards}
   .hop{animation:hop .25s}
   .tilt{animation:tilt .4s}
   .shake{animation:shake .25s}
