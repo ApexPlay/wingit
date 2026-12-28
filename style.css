@@ -20,7 +20,9 @@ body{background:var(--sky);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
 .balloon,.plane{overflow:visible}
 #back,#land{position:absolute;left:0;right:0;bottom:var(--floor);height:0;will-change:transform}
 #back{transform:translateY(calc(var(--alt)*var(--u)*.5))}
-#land{transform:translateY(calc(var(--alt)*var(--u)))}
+#land,#high{transform:translateY(calc(var(--alt)*var(--u)))}
+#things{position:absolute;left:0;right:0;top:0;bottom:var(--floor);overflow:hidden}
+#high{position:absolute;left:0;right:0;bottom:0;height:0;will-change:transform}
 .strip{position:absolute;left:0;width:calc(100% + 480px);will-change:transform}
 .strip svg{display:block}
 .strip::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh}
@@ -202,8 +204,8 @@ dialog::backdrop{background:rgba(42,31,61,.6)}
   .cloud{left:0;animation:drift calc(var(--t)/2.5) linear calc(var(--d)/2.5) infinite}
   .balloon{animation:float 5s ease-in-out var(--d,0s) infinite alternate}
   .plane{left:0;animation:drift 20s linear -7s infinite}
-  #back,#land,.tint{transition-property:transform,opacity;transition-duration:var(--ms);transition-delay:var(--delay);transition-timing-function:cubic-bezier(.2,.7,.2,1)}
-  #world.snap #back,#world.snap #land,#world.snap .tint{transition:none}
+  #back,#land,#high,.tint{transition-property:transform,opacity;transition-duration:var(--ms);transition-delay:var(--delay);transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+  #world.snap #back,#world.snap #land,#world.snap #high,#world.snap .tint{transition:none}
   #gain,#tier:not(.wait){animation:pop .16s ease-out}
   #path .draw{stroke-dasharray:1;animation:draw .9s ease-out}
   .hop{animation:hop .25s}
