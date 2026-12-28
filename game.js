@@ -2,26 +2,29 @@
 'use strict';
 var KEY = 'wingit.v1';
 var TIERS = [
-  { name: 'Lost Lift', birds: 0, score: 0, emoji: '❌' },
-  { name: 'Backyard Regular', birds: 18, score: 2, emoji: '🏡' },
-  { name: 'Hedge Hopper', birds: 14, score: 6, emoji: '🌿' },
-  { name: 'Passing Migrant', birds: 8, score: 12, emoji: '🍂' },
-  { name: 'Rare Visitor', birds: 3, score: 17, emoji: '🌙' },
-  { name: 'Lone Wing', birds: 0, score: 20, emoji: '🌟' }
+  { name: 'Miss', score: 0, emoji: '❌' },
+  { name: 'Very common', score: 2, emoji: '🏡' },
+  { name: 'Common', score: 6, emoji: '🌿' },
+  { name: 'Uncommon', score: 12, emoji: '🍂' },
+  { name: 'Rare', score: 17, emoji: '🌙' },
+  { name: 'Very rare', score: 20, emoji: '🌟' }
 ];
-var RANKS = [[116, 'Keeper of the Quiet Sky'], [91, 'Dawn Patroller'], [63, 'Field Birder'], [35, 'Garden Birder'], [0, 'Window Watcher']];
+var RANKS = [[166, 'Keeper of the Quiet Sky'], [130, 'Dawn Patroller'], [90, 'Field Birder'], [50, 'Garden Birder'], [0, 'Window Watcher']];
 var BIRDS = [
-  { id: 'pip', label: 'Pip, a round wren', emoji: '🐦' },
-  { id: 'moss', label: 'Moss, a wide-eyed owl', emoji: '🦉' },
-  { id: 'juno', label: 'Juno, a flamingo', emoji: '🦩' },
-  { id: 'biscuit', label: 'Biscuit, a toucan', emoji: '🦜' },
-  { id: 'comet', label: 'Comet, a long-tailed show-off', emoji: '🦚' },
-  { id: 'waddle', label: 'Waddle, a penguin who got a lift', emoji: '🐧' }
+  { id: 'pip', label: 'Pip, a round wren', emoji: '🐦', near: '#6B3A2E', far: '#4A261D', f: '.16s' },
+  { id: 'moss', label: 'Moss, a wide-eyed owl', emoji: '🦉', near: '#285A43', far: '#1B4030', f: '.55s' },
+  { id: 'juno', label: 'Juno, a flamingo', emoji: '🦩', near: '#B0214F', far: '#7E1738', f: '.42s' },
+  { id: 'biscuit', label: 'Biscuit, a toucan', emoji: '🦜', near: '#2A1F3D', far: '#2A1F3D', f: '.30s' },
+  { id: 'comet', label: 'Comet, a long-tailed show-off', emoji: '🦚', near: '#1F8A8A', far: '#156363', f: '.35s' },
+  { id: 'waddle', label: 'Waddle, a penguin who got a lift', emoji: '🐧', near: '#1D4A73', far: '#143552', f: '.13s' }
 ];
-var DROP = 10; // units of height a miss costs
 var ROUND_MS = 25000, UNKNOWN = 'Not in our field guide. -5 seconds';
+function in100(tier) { return 100 - 5 * TIERS[tier].score; }
+function fmt(n) { return n.toLocaleString('en-US'); }
+function feet(score) { return fmt(score * 10) + ' ft'; }
 
 var BANK = window.BANK, DECOYS = window.DECOYS, Match = window.Match, Deck = window.Deck;
+var HAND = Deck.HAND;
 var byId = {};
 BANK.forEach(function (p) { byId[p.id] = p; });
 
@@ -39,25 +42,25 @@ function svg(tag, attrs) {
 }
 var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 var wideQuery = window.matchMedia('(min-width: 900px)');
+var flyer = $('flyer'), surge = flyer.querySelector('.surge'), world = $('world');
 var input = $('answer');
 
 /* ---------- storage ---------- */
 var state = {
-  sound: true, bird: 'pip', daily: null,
-  stats: { played: 0, best: 0, total: 0, streak: 0, maxStreak: 0, lastDate: '', tiers: [0, 0, 0, 0, 0, 0] },
-  blanks: [], lastPractice: []
+  sound: true, bird: 'pip', stats: { played: 0, best: 0 }, blanks: [], used: []
 };
 try {
   var saved = JSON.parse(localStorage.getItem(KEY));
   if (saved && typeof saved === 'object') {
     if (typeof saved.sound === 'boolean') state.sound = saved.sound;
     state.bird = saved.bird;
-    if (saved.stats) Object.assign(state.stats, saved.stats);
+    // Only the best carries over from older saves; their daily runs are dropped.
+    if (saved.stats) {
+      state.stats.best = Number(saved.stats.best) || 0;
+      state.stats.played = Number(saved.stats.played) || 0;
+    }
     if (Array.isArray(saved.blanks)) state.blanks = saved.blanks;
-    if (Array.isArray(saved.lastPractice)) state.lastPractice = saved.lastPractice;
-    var d = saved.daily;
-    if (d && Array.isArray(d.order) && d.order.length === 7 && Array.isArray(d.results) &&
-        d.order.every(function (id) { return byId[id]; })) state.daily = d;
+    if (Array.isArray(saved.used)) state.used = saved.used.filter(function (id) { return byId[id]; });
   }
 } catch (e) { /* play on without saving */ }
 if (!BIRDS.some(function (b) { return b.id === state.bird; })) state.bird = 'pip';
@@ -65,20 +68,6 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* play on */ }
 }
 function bird() { return BIRDS.filter(function (b) { return b.id === state.bird; })[0]; }
-
-/* ---------- dates ---------- */
-function pad(n) { return (n < 10 ? '0' : '') + n; }
-function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-function today() { return iso(new Date()); }
-function dayBefore(s) {
-  var p = s.split('-');
-  return new Date(Date.UTC(+p[0], p[1] - 1, p[2] - 1)).toISOString().slice(0, 10);
-}
-var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-function streakNow() {
-  var last = state.stats.lastDate;
-  return last === today() || last === dayBefore(today()) ? state.stats.streak : 0;
-}
 
 /* ---------- sound ---------- */
 var audio = null;
@@ -101,17 +90,7 @@ function tone(from, to, ms, gain, delay) {
   o.connect(g); g.connect(a.destination);
   o.start(t); o.stop(t + ms / 1000);
 }
-function flutter(k) {
-  var a = ac();
-  if (!a) return;
-  var n = Math.floor(a.sampleRate * 0.035), buf = a.createBuffer(1, n, a.sampleRate), data = buf.getChannelData(0);
-  for (var i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
-  var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-  src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1800; g.gain.value = 0.12;
-  src.connect(f); f.connect(g); g.connect(a.destination); src.start();
-  chirp(k);
-}
-function chirp(k) { tone(2000 - 20 * k, 2600 - 20 * k, 45, 0.05); }
+function chirp() { tone(2000, 2600, 45, 0.05); }
 function song() { [1568, 1976, 2349].forEach(function (f, i) { tone(f, f, 110, 0.1, i * 0.11); }); }
 
 /* ---------- viewport ---------- */
@@ -128,23 +107,57 @@ function fit() {
 if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit(); }
 
 /* ---------- screens ---------- */
-var run = null;      // {practice, date, order, results, deadline, tried}
+var run = null;      // {order, results, deadline, tried}
 var phase = 'idle';  // idle | answer | anim | done
 var ticker = null, timers = [], lastRun = null;
 
 function show(id) {
-  ['start', 'round', 'wait', 'recap'].forEach(function (s) { $(s).hidden = s !== id; });
-  var playing = id === 'round' || id === 'wait';
+  ['start', 'round', 'recap'].forEach(function (s) { $(s).hidden = s !== id; });
+  var playing = id === 'round';
+  $('dock').hidden = !playing;
+  document.querySelector('main').hidden = playing;
+  $('app').className = 'on-' + id;
   $('mark').hidden = playing;
-  $('sound').hidden = playing;
-  $('help').hidden = playing;
   $('count').hidden = $('score').hidden = $('quit').hidden = !playing;
+  $('gain').hidden = true;
+  flyer.classList.remove('gone');
+  calm();
   document.querySelector('main').scrollTop = 0;
+  ground();
 }
-function setBird() {
-  Array.prototype.forEach.call(document.querySelectorAll('svg.mine use'), function (u) {
-    u.setAttribute('href', '#b-' + state.bird);
+// The ground sits where the flight area ends.
+function ground() {
+  var a = $('app').getBoundingClientRect(), f = $('flight').getBoundingClientRect();
+  world.style.setProperty('--floor', Math.max(0, a.bottom - f.bottom) + 'px');
+}
+if (window.ResizeObserver) new ResizeObserver(ground).observe($('flight'));
+window.addEventListener('resize', ground);
+
+/* ---------- bird ---------- */
+function dress(box, b) {
+  box.style.setProperty('--near', b.near);
+  box.style.setProperty('--farc', b.far);
+  box.style.setProperty('--f', b.f);
+  Array.prototype.forEach.call(box.querySelectorAll('svg'), function (s) {
+    s.firstChild.setAttribute('href', '#' + b.id + (s.classList.contains('body') ? '-body' : '-wing'));
   });
+}
+function setBird() { dress(flyer.querySelector('.bird'), bird()); }
+var flapRate = 1;
+function flap(rate) {
+  flapRate = rate;
+  Array.prototype.forEach.call(flyer.querySelectorAll('.near, .far'), function (w) {
+    if (w.getAnimations) w.getAnimations().forEach(function (a) { a.updatePlaybackRate(rate); });
+  });
+}
+var moving = null; // the one animation on .surge
+function calm() {
+  if (moving) { moving.cancel(); moving = null; }
+  if (flapRate !== 1) flap(1);
+}
+function fly(frames, options) {
+  if (moving) moving.cancel();
+  moving = !reducedQuery.matches && surge.animate ? surge.animate(frames, options) : null;
 }
 function restart(node, cls) {
   node.classList.remove(cls);
@@ -155,22 +168,16 @@ function say(text) { $('live').textContent = text; }
 function message(text, bad) {
   $('msg').textContent = text;
   $('msg').classList.toggle('bad', !!bad);
+  fitCard($('ask'));
+}
+// Long questions and answers step the type down until the card holds them.
+function fitCard(box) {
+  box.style.removeProperty('--k');
+  for (var k = 0.95; k > 0.6 && box.clientHeight && box.scrollHeight > box.clientHeight + 1; k -= 0.05) box.style.setProperty('--k', k.toFixed(2));
 }
 
-function dailyNow() { return state.daily && state.daily.date === today() ? state.daily : null; }
-
 function renderStart() {
-  var now = new Date(), d = dailyNow(), done = d && d.done;
-  $('todayLabel').textContent = "Today's watch, " + now.getDate() + ' ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear();
-  $('go').textContent = done ? "See today's sightings" : d ? "Continue today's watch" : "Start today's watch";
-  $('doneRow').hidden = $('nextWatch').hidden = !done;
-  if (done) {
-    $('doneRow').textContent = emojiRow(d.results) + '\n' + sum(d.results) + ' of 140 perches empty';
-    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    var mins = Math.max(1, Math.ceil((next - now) / 60000));
-    $('nextWatch').textContent = 'Next watch in ' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm';
-  }
-  $('stats').textContent = 'Streak ' + streakNow() + '  ·  Best ' + state.stats.best + '  ·  Clear skies found ' + state.blanks.length;
+  $('stats').textContent = 'Best ' + feet(state.stats.best) + '  ·  Very rare found ' + state.blanks.length;
   $('sound').setAttribute('aria-pressed', String(state.sound));
 }
 function home() {
@@ -187,12 +194,14 @@ function buildPicker() {
     radio.type = 'radio'; radio.name = 'bird'; radio.id = 'pick-' + b.id; radio.value = b.id;
     radio.checked = b.id === state.bird;
     label.htmlFor = radio.id;
-    var art = svg('svg', { viewBox: '0 0 120 110', width: 48, height: 44, 'aria-hidden': 'true' });
-    art.appendChild(svg('use', { href: '#b-' + b.id }));
+    var art = flyer.querySelector('.bird').cloneNode(true);
+    art.classList.add('still');
+    art.setAttribute('aria-hidden', 'true');
+    dress(art, b);
     label.append(art, el('span', '', b.label));
     radio.addEventListener('change', function () {
       state.bird = b.id; save(); setBird();
-      restart(art, 'hop'); chirp(0);
+      restart(art, 'hop'); chirp();
     });
     box.append(radio, label);
     $('picker').appendChild(box);
@@ -200,49 +209,30 @@ function buildPicker() {
 }
 
 /* ---------- runs ---------- */
-function newDaily() {
-  var date = today();
-  var hand = Deck.daily(BANK, Deck.dayNumber(new Date()));
-  state.daily = { date: date, order: hand.map(function (p) { return p.id; }), i: 0, deadline: null, tried: [], results: [], done: false };
+function newGame() {
+  var deal = Deck.deal(BANK, state.used);
+  state.used = deal.used;
   save();
-  return state.daily;
-}
-function startPractice() {
-  var todays = dailyNow() ? state.daily.order
-    : Deck.daily(BANK, Deck.dayNumber(new Date())).map(function (p) { return p.id; });
-  var hand = Deck.practice(BANK, todays, state.lastPractice);
-  state.lastPractice = hand.map(function (p) { return p.id; });
-  save();
-  run = { practice: true, date: today(), order: state.lastPractice, results: [], deadline: null, tried: [] };
+  run = { order: deal.hand.map(function (p) { return p.id; }), results: [], deadline: null, tried: [] };
   nextRound();
 }
-function playDaily() {
-  var d = dailyNow() || newDaily();
-  run = d;
-  if (d.done) return recap();
-  if (d.deadline && d.deadline <= Date.now()) return missedAway();
-  nextRound();
-}
-function persist() { if (run && !run.practice) { run.i = run.results.length; save(); } }
 
 // Called from click handlers so the focus() below opens the phone keyboard.
 function nextRound() {
   clearTimers();
-  if (run.results.length >= 7) return recap();
-  setAlt(altitude(run.results), 0);
+  if (runOver(run.results)) return recap();
+  setAlt(sum(run.results), 0);
   var p = byId[run.order[run.results.length]];
-  if (!run.deadline) { run.deadline = Date.now() + ROUND_MS; run.tried = []; persist(); }
+  if (!run.deadline) { run.deadline = Date.now() + ROUND_MS; run.tried = []; }
   phase = 'answer';
   show('round');
-  $('round').classList.remove('reveal');
   $('ask').hidden = false;
-  $('scene').hidden = true;
-  $('caption').hidden = true;
+  $('result').hidden = true;
   $('prompt').textContent = p.q;
   $('rule').textContent = p.rule;
-  $('send').textContent = 'Send it';
-  $('count').textContent = (run.results.length + 1) + ' / 7';
-  $('score').textContent = sum(run.results) + ' empty';
+  $('send').textContent = 'Fly';
+  $('count').textContent = (run.results.length + 1) + ' / ' + HAND;
+  height(sum(run.results));
   message('');
   say('');
   input.value = '';
@@ -258,6 +248,8 @@ function tick() {
   $('fill').style.transform = 'scaleX(' + Math.min(1, left / ROUND_MS) + ')';
   $('secs').textContent = Math.ceil(left / 1000);
   $('timer').classList.toggle('low', left <= 5000);
+  var rate = left <= 5000 ? 1.4 : 1;
+  if (rate !== flapRate) flap(rate);
   if (left === 0) timeUp();
 }
 function check() {
@@ -274,18 +266,18 @@ function submit() {
   message(text, true);
   say(text);
   restart(input, 'shake');
-  restart($('small'), 'tilt');
+  fly([{ transform: 'rotate(0)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], 250);
   tone(300, 220, 120, 0.12);
   input.select();
   if (run.tried.indexOf(k) < 0) {
     run.tried.push(k);
     run.deadline -= 5000;
-    persist();
     tick();
   }
 }
 function timeUp() {
   if ($('quitBox').open) $('quitBox').close('stay');
+  if ($('helpBox').open) $('helpBox').close();
   var r = check();
   if (r.type === 'hit') accept(r.name, r.tier);
   else accept('', 0);
@@ -296,157 +288,169 @@ function record(answer, tier) {
   run.deadline = null;
   run.tried = [];
   if (tier === 5 && !state.blanks.some(function (b) { return b[0] === id && b[1] === answer; })) state.blanks.push([id, answer]);
-  if (run.results.length === 7 && !run.practice) finishDaily();
-  persist();
-  if (run.practice) save();
+  if (runOver(run.results)) finish(run.results);
+  save();
 }
-function finishDaily() {
-  var s = state.stats, total = sum(run.results);
-  run.done = true;
-  s.played++;
-  s.total += total;
-  s.best = Math.max(s.best, total);
-  s.streak = s.lastDate === dayBefore(run.date) ? s.streak + 1 : 1;
-  s.maxStreak = Math.max(s.maxStreak, s.streak);
-  s.lastDate = run.date;
-  run.results.forEach(function (r) { s.tiers[r.tier]++; });
+// A miss ends the game; so does the last answer.
+function runOver(results) {
+  return results.length >= HAND || (results.length > 0 && !results[results.length - 1].tier);
 }
-function missedAway() {
-  record('', 0);
-  setAlt(altitude(run.results), 0);
-  if (run.results.length >= 7) return recap();
-  phase = 'idle';
-  $('count').textContent = run.results.length + ' / 7';
-  $('score').textContent = sum(run.results) + ' empty';
-  show('wait');
+function fellOn(results) { return 'You fell on question ' + results.length + ' of ' + HAND + '.'; }
+function finish(results) {
+  state.stats.played++;
+  state.stats.best = Math.max(state.stats.best, sum(results));
 }
 
 /* ---------- height ---------- */
-// Always worked out from the results, never stored.
-function altitude(results) {
-  return results.reduce(function (a, r) { return Math.max(0, a + (r.tier ? TIERS[r.tier].score : -DROP)); }, 0);
-}
-function setAlt(n, ms) {              // ms 0 = jump
-  var app = $('app');
-  app.classList.toggle('snap', !ms);
-  app.style.setProperty('--ms', (ms || 0) + 'ms');
-  app.style.setProperty('--alt', n);
+// Height is the score, worked out from the results and never stored.
+function sum(results) { return results.reduce(function (n, r) { return n + TIERS[r.tier].score; }, 0); }
+function height(points) { $('score').textContent = 'Height ' + fmt(Math.round(points * 10)) + ' ft'; }
+// n is in score points; ms 0 = jump.
+var shown = 0;
+function setAlt(n, ms, delay) {
+  if (reducedQuery.matches) {
+    if (n !== shown && world.animate && ms) world.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+    ms = 0;
+  }
+  shown = n;
+  world.classList.toggle('snap', !ms);
+  world.style.setProperty('--ms', (ms || 0) + 'ms');
+  world.style.setProperty('--delay', (ms && delay || 0) + 'ms');
+  world.style.setProperty('--alt', n);
 }
 
 /* ---------- reveal ---------- */
-function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
-
-var perches = [];
-function buildWires() {
-  for (var w = 0; w < 4; w++) {
-    var wire = el('div', 'wire');
-    for (var i = 0; i < 5; i++) {
-      var perch = el('div', 'perch');
-      var art = svg('svg', { viewBox: '0 0 48 40' });
-      art.appendChild(svg('use', { href: '#flock' }));
-      perch.appendChild(art);
-      wire.appendChild(perch);
-      perches.push(perch);
-    }
-    $('wires').appendChild(wire);
-  }
+function clearTimers() {
+  timers.forEach(clearTimeout); timers = [];
+  cancelAnimationFrame(raf);
 }
-function sit(k, animate) {
-  var perch = perches[k];
-  perch.classList.add('full');
-  perch.classList.toggle('flip', (k * 37) % 13 > 6);
-  $('left').textContent = 19 - k;
-  if (animate) { perch.classList.add('land'); restart(perch.parentNode, 'dip'); flutter(k); }
+function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+var raf = 0;
+// Solves cubic-bezier(.2,.7,.2,1), the same curve the world slides on.
+function ease(x) {
+  var lo = 0, hi = 1, t, u;
+  for (var i = 0; i < 20; i++) {
+    t = (lo + hi) / 2; u = 1 - t;
+    if (3 * u * u * t * 0.2 + 3 * u * t * t * 0.2 + t * t * t < x) lo = t; else hi = t;
+  }
+  u = 1 - t;
+  return 3 * u * u * t * 0.7 + 3 * u * t * t + t * t * t;
 }
 
 var current = null; // the result being revealed
-function lift(ms) {                   // safe to call twice
-  var tier = current.tier, scene = $('scene');
-  if (ms) { scene.classList.add('lift'); void scene.getBoundingClientRect(); }
-  setAlt(current.to, ms);
-  scene.style.setProperty('--gain', current.to - current.from);
-  $('glide').className = ms ? (tier ? 'fly' : 'fall') : (tier ? '' : 'down');
-  $('tier').textContent = '';
-  $('tier').appendChild(el('span', '', TIERS[tier].name));
-  if (!ms) return;
-  if (tier) tone(500, 500 + 45 * TIERS[tier].score, ms, 0.05);
-  else tone(600, 200, 500, 0.08);
+function draw(p) {
+  var tier = current.tier;
+  if (!tier) return;
+  $('n100').textContent = Math.round(100 - (100 - Math.max(5, in100(tier))) * p);
+  $('mfill').style.transform = 'scaleX(' + TIERS[tier].score / 20 * p + ')';
+  height(current.from + (current.to - current.from) * p);
+}
+function rarest(p, answer, n) {
+  var others = (p.a[5] || []).map(function (s) { return s.split('|')[0]; })
+    .filter(function (x) { return x !== answer; });
+  var picks = [];
+  while (picks.length < n && others.length) picks.push(others.splice(Math.floor(Math.random() * others.length), 1)[0]);
+  return picks;
+}
+// The last line of the card, with as many other answers as fit.
+function note(lead, label, picks) {
+  for (var n = picks.length; n >= 0; n--) {
+    $('note').textContent = [lead, n ? label + picks.slice(0, n).join(', ') : ''].filter(Boolean).join(' ');
+    var box = $('result');
+    if (!n || box.scrollHeight <= box.clientHeight) break;
+  }
 }
 function accept(answer, tier) {
   stopClock();
+  calm();
   var p = byId[run.order[run.results.length]];
-  var from = altitude(run.results);
+  var from = sum(run.results);
   record(answer, tier);
-  current = { tier: tier, from: from, to: altitude(run.results) };
+  var climb = 600 + 60 * TIERS[tier].score;
+  current = { tier: tier, from: from, to: sum(run.results), over: runOver(run.results) };
   phase = 'anim';
-  var t = TIERS[tier], empty = tier ? 20 - t.birds : 0;
-  $('round').classList.add('reveal');
+  var t = TIERS[tier];
   $('ask').hidden = true;
-  var scene = $('scene');
-  scene.className = '';
-  scene.style.setProperty('--gain', 0);
-  scene.hidden = false;
-  perches.forEach(function (x) { x.classList.remove('full', 'flip', 'land'); x.parentNode.classList.remove('dip'); });
-  $('glide').className = '';
-  $('tier').textContent = '';
-  $('said').textContent = answer;
-  $('left').textContent = tier ? '20' : '0';
-  $('send').textContent = run.results.length === 7 ? 'See your sightings' : 'Next';
-  $('caption').hidden = !tier;
+  var box = $('result');
+  box.hidden = false;
+  box.classList.toggle('over', !tier);
+  $('many').hidden = $('meter').hidden = !tier;
+  $('said').textContent = tier ? answer : 'Too slow';
+  $('tier').textContent = tier ? t.name : 'Game over';
+  $('tier').classList.toggle('wait', !!tier);
+  $('about').textContent = 'About';
+  $('n100').textContent = '100';
+  $('n100').classList.add('counting');
+  $('mfill').style.transform = 'scaleX(0)';
+  box.style.removeProperty('--k');
+  var picks = rarest(p, answer, 2);
+  $('send').textContent = current.over ? 'See your flight' : 'Next';
   input.value = answer;
-  say((tier ? answer + '. ' : '') + t.name + '. ' + empty + ' of 20 perches empty.' + (tier ? ' Your bird climbs.' : ' Your bird drops.'));
   if (tier) {
-    var others = (p.a[5] || []).map(function (s) { return s.split('|')[0]; })
-      .filter(function (n) { return n !== answer; });
-    var picks = [];
-    while (picks.length < 2 && others.length) picks.push(others.splice(Math.floor(Math.random() * others.length), 1)[0]);
-    message(picks.length ? 'Also Lone Wing: ' + picks.join(', ') : '');
+    // Lay out with the final wording so nothing shifts when the count ends.
+    if (tier === 5) $('about').textContent = 'Fewer than';
+    fitCard(box);
+    note('Our estimate.', tier === 5 ? 'Also very rare: ' : 'Rarer still: ', picks);
+    $('about').textContent = 'About';
+    say(answer + '. ' + t.name + '. ' + (tier === 5 ? 'Fewer than 5' : 'About ' + in100(tier)) +
+      ' in 100 people say this, our estimate. Up ' + t.score * 10 + ' feet to ' + fmt(current.to * 10) + '.');
   } else {
-    message('Too slow. Your bird dropped.', true);
-    scene.classList.add('miss');
+    note(fellOn(run.results) + ' You reached ' + feet(current.to) + '.', 'Rare ones: ', picks);
+    fitCard(box);
+    say('Too slow. Game over. ' + fellOn(run.results) + ' Height ' + current.to * 10 + ' feet.');
   }
 
-  var climb = tier ? 500 + 35 * t.score : 600;
-  if (reducedQuery.matches) {
-    for (var k = 0; k < t.birds; k++) sit(k, false);
-    if (tier === 5) scene.classList.add('five');
-    lift(0);
-    $('tier').textContent = '';
-    later(400, finishReveal);
-    return;
-  }
+  if (reducedQuery.matches) return finishReveal();
   if (!tier) {
-    later(150, function () { lift(climb); });
-    later(150 + climb, finishReveal);
+    var drop = $('flight').clientHeight + flyer.clientHeight;
+    flap(0.5);
+    fly([{ transform: 'none' }, { transform: 'translateY(-4px) rotate(18deg)', offset: 0.25 },
+      { transform: 'translateY(' + drop + 'px) rotate(40deg)' }],
+      { duration: 750, delay: 150, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' });
+    setAlt(Math.max(0, current.to - 8), 600, 150);
+    tone(600, 200, 500, 0.08, 0.15);
+    later(900, finishReveal);
     return;
   }
-  $('glide').className = 'glide';
-  if (tier === 5) {
-    later(900, function () { scene.classList.add('five', 'rise'); song(); lift(climb); });
-    later(900 + climb, finishReveal);
-    return;
-  }
-  var at = 300;
-  for (var i = 0; i < t.birds; i++) {
-    at += 70 + 5 * i;
-    later(at, sit.bind(null, i, true));
-  }
-  later(at + 70, function () { restart($('glide'), 'look'); });
-  later(at + 520, function () { lift(climb); });
-  later(at + 520 + climb, finishReveal);
+  var all = 150 + climb, rise = wideQuery.matches ? 60 : 18, up = 'translateY(' + -rise + 'px) rotate(-12deg)';
+  flap(1.8);
+  fly([{ transform: 'none', offset: 0 }, { transform: 'translateY(4px)', offset: 150 / all },
+    { transform: up, offset: (150 + climb * 0.25) / all }, { transform: up, offset: (150 + climb * 0.65) / all },
+    { transform: 'none', offset: 1 }], { duration: all, easing: 'ease-in-out' });
+  setAlt(current.to, climb, 150);
+  tone(500, 500 + 45 * t.score, climb, 0.05, 0.15);
+  var began = performance.now();
+  (function frame(now) {
+    if (phase !== 'anim') return;
+    draw(ease(Math.min(1, Math.max(0, ((now || began) - began - 150) / climb))));
+    raf = requestAnimationFrame(frame);
+  })();
+  later(all, finishReveal);
 }
 // Final state of the reveal; also what a skip jumps to.
 function finishReveal() {
   if (phase !== 'anim') return;
   clearTimers();
-  var tier = current.tier, t = TIERS[tier], scene = $('scene');
-  for (var k = 0; k < t.birds; k++) sit(k, false);
-  perches.forEach(function (x) { x.classList.remove('land'); });
-  if (tier === 5 && !scene.classList.contains('five')) { scene.classList.add('five'); song(); }
-  lift(0);
-  $('score').textContent = sum(run.results) + ' empty';
+  calm();
+  var tier = current.tier;
   phase = 'done';
+  $('n100').classList.remove('counting');
+  $('tier').classList.remove('wait');
+  if (!tier) {
+    setAlt(Math.max(0, current.to - 8), 0);
+    height(current.to);
+    flyer.classList.add('gone');
+    return;
+  }
+  setAlt(current.to, 0);
+  draw(1);
+  if (tier === 5) { $('about').textContent = 'Fewer than'; $('n100').textContent = '5'; }
+  $('gain').textContent = '+' + feet(TIERS[tier].score);
+  $('gain').hidden = false;
+  if (tier === 5) {
+    song();
+    fly([{ transform: 'rotate(0)' }, { transform: 'rotate(-360deg)' }], { duration: 700, easing: 'ease-in-out' });
+  }
 }
 // Enter, tap, Space or the button.
 function advance() {
@@ -456,33 +460,35 @@ function advance() {
 }
 
 /* ---------- recap ---------- */
-function sum(results) { return results.reduce(function (n, r) { return n + TIERS[r.tier].score; }, 0); }
 function emojiRow(results) { return results.map(function (r) { return TIERS[r.tier].emoji; }).join(''); }
 function rank(total) { return RANKS.filter(function (r) { return total >= r[0]; })[0][1]; }
 
-function mini(birds) {
-  var s = svg('svg', { 'class': 'mini', viewBox: '0 0 64 40', 'aria-hidden': 'true' });
-  for (var w = 0; w < 4; w++) s.appendChild(svg('path', { d: 'M2 ' + (9 + w * 10) + 'H62' }));
-  for (var k = 0; k < birds; k++) s.appendChild(svg('circle', { cx: 8 + (k % 5) * 12, cy: 6 + Math.floor(k / 5) * 10, r: 3 }));
-  return s;
-}
 // Height after each round, on a fixed scale so a better run always looks higher.
 function flightPath(results) {
   var heights = [0], moves = [];
   results.forEach(function (r, i) {
-    var h = altitude(results.slice(0, i + 1)), d = h - heights[i];
-    heights.push(h);
-    moves.push(d > 0 ? 'up ' + d : d < 0 ? 'down ' + -d : 'no change');
+    heights.push(sum(results.slice(0, i + 1)));
+    moves.push(r.tier ? 'up ' + TIERS[r.tier].score * 10 + ' feet' : 'miss');
   });
-  var s = svg('svg', { viewBox: '0 0 340 110', role: 'img', 'aria-label': 'Flight path: ' + moves.join(', ') });
-  var pts = heights.map(function (h, i) { return [20 + 42 * i, 100 - h / 140 * 62]; });
-  s.appendChild(svg('path', { d: 'M8 102H332', stroke: 'var(--low)', 'stroke-width': 2 }));
-  s.appendChild(svg('polyline', { points: pts.join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  var s = svg('svg', { viewBox: '0 0 340 120', role: 'img', 'aria-label': 'Flight path: ' + moves.join(', ') });
+  var pts = heights.map(function (h, i) { return [20 + 30 * i, 112 - h / 200 * 80]; });
+  s.appendChild(svg('path', { d: 'M8 112H332', stroke: 'var(--low)', 'stroke-width': 2 }));
+  s.appendChild(svg('path', { d: 'M8 32H332', stroke: 'var(--low)', 'stroke-width': 1, 'stroke-dasharray': '4 4' }));
+  var top = svg('text', { x: 8, y: 28, 'font-size': 10, fill: 'var(--soft)' });
+  top.textContent = '2,000 ft';
+  s.appendChild(top);
+  s.appendChild(svg('path', { 'class': 'draw', d: 'M' + pts.join(' L'), pathLength: 1, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
   pts.forEach(function (p, i) {
     s.appendChild(svg('circle', { cx: p[0], cy: p[1], r: 4, fill: i && !results[i - 1].tier ? 'var(--miss)' : 'var(--hill)' }));
   });
-  var end = pts[pts.length - 1];
-  s.appendChild(svg('use', { href: '#b-' + state.bird, x: end[0] - 18, y: end[1] - 32, width: 36, height: 33 }));
+  var end = pts[pts.length - 1], b = bird();
+  var art = svg('svg', { x: end[0] - 24, y: end[1] - 30, width: 48, height: 36, viewBox: '0 0 160 120', overflow: 'visible' });
+  [['-wing', b.far, 'translate(11.2 0) rotate(12 84.8 62.4)'], ['-body', '', ''], ['-wing', b.near, 'rotate(12 84.8 62.4)']].forEach(function (part) {
+    var u = svg('use', { href: '#' + b.id + part[0], width: 160, height: 120, transform: part[2] });
+    u.style.color = part[1];
+    art.appendChild(u);
+  });
+  s.appendChild(art);
   return s;
 }
 function detail(p, r) {
@@ -490,7 +496,7 @@ function detail(p, r) {
   body.appendChild(el('p', '', p.rule));
   body.appendChild(el('p', 'soft', 'Source: ' + p.src + '. As of ' + p.asOf + '.'));
   for (var tier = 5; tier >= 1; tier--) {
-    body.appendChild(el('h3', '', TIERS[tier].emoji + ' ' + TIERS[tier].name + ', ' + TIERS[tier].score + ' points'));
+    body.appendChild(el('h3', '', TIERS[tier].emoji + ' ' + TIERS[tier].name + ', +' + feet(TIERS[tier].score)));
     var list = el('ul');
     (p.a[tier] || []).forEach(function (entry) {
       var name = entry.split('|')[0], mine = tier === r.tier && name === r.answer;
@@ -508,10 +514,13 @@ function recap() {
   input.blur();
   lastRun = run;
   var total = sum(run.results);
-  setAlt(altitude(run.results), 0);
+  setAlt(total, 0);
   $('path').textContent = '';
   $('path').appendChild(flightPath(run.results));
-  $('total').textContent = total + ' of 140 perches empty';
+  $('total').textContent = feet(total);
+  var last = run.results[run.results.length - 1];
+  $('fell').hidden = !last || last.tier > 0;
+  $('fell').textContent = 'Game over. Fell on question ' + run.results.length + ' of ' + HAND + '.';
   $('rank').textContent = rank(total);
   $('shared').textContent = '';
   $('shareText').hidden = true;
@@ -521,8 +530,16 @@ function recap() {
     var p = byId[r.id];
     if (!p) return;
     var row = el('details'), head = el('summary'), mid = el('div');
-    mid.append(el('div', 'q', p.q), el('div', 'a', r.answer || 'No answer'), el('div', 't', TIERS[r.tier].name));
-    head.append(mini(TIERS[r.tier].birds), mid, el('span', 'pts num', String(TIERS[r.tier].score)));
+    mid.append(el('div', 'q', p.q), el('div', 'a', r.tier ? r.answer : 'Miss'));
+    if (r.tier) {
+      var line = el('div', 't'), bar = el('span', 'bar'), fill = el('i');
+      fill.style.transform = 'scaleX(' + TIERS[r.tier].score / 20 + ')';
+      bar.setAttribute('aria-hidden', 'true');
+      bar.appendChild(fill);
+      line.append(el('span', 'num', (r.tier === 5 ? 'under 5' : in100(r.tier)) + ' in 100'), bar);
+      mid.appendChild(line);
+    }
+    head.append(mid, el('span', 'pts num', '+' + feet(TIERS[r.tier].score)));
     row.append(head, detail(p, r));
     row.addEventListener('toggle', function () {
       if (!row.open || !wideQuery.matches) return;
@@ -536,10 +553,9 @@ function recap() {
   show('recap');
 }
 function shareString() {
-  var r = lastRun, total = sum(r.results), streak = state.stats.streak;
-  var third = rank(total) + (!r.practice && streak >= 2 ? ' | 🔥 ' + streak : '');
-  return bird().emoji + ' Wingit ' + (r.practice ? 'practice' : r.date) + '\n' +
-    emojiRow(r.results) + '  ' + total + '/140 empty\n' + third + '\n' +
+  var r = lastRun, total = sum(r.results);
+  return bird().emoji + ' Wingit' + '\n' +
+    feet(total).replace(' ft', '') + ' of 2,000 ft high\n' + emojiRow(r.results) + '\n' +
     location.origin + location.pathname;
 }
 function share() {
@@ -561,34 +577,35 @@ function share() {
 /* ---------- input ---------- */
 function openQuit() {
   if ($('quitBox').open) return;
-  $('quitNote').textContent = run && run.practice ? 'This practice run will be lost.'
-    : "Today's watch is saved. The clock keeps running on an open prompt.";
+  $('quitNote').textContent = 'This game will be lost. The clock keeps running on an open question.';
   $('quitBox').returnValue = 'stay';
   $('quitBox').showModal();
 }
+function refocus() { if (!$('round').hidden) input.focus(); }
 $('quitBox').addEventListener('close', function () {
+  document.body.classList.remove('boxed');
   if ($('quitBox').returnValue === 'quit') { input.blur(); home(); }
-  else if (!$('round').hidden) input.focus();
+  else refocus();
 });
+$('helpBox').addEventListener('close', function () { document.body.classList.remove('boxed'); refocus(); });
 
-['send', 'quit'].forEach(function (id) {
-  $(id).addEventListener('pointerdown', function (e) { e.preventDefault(); });
+// Nothing but the input takes focus during a run, so the phone keyboard stays up.
+$('app').addEventListener('pointerdown', function (e) {
+  if (!$('round').hidden && e.target !== input) e.preventDefault();
+});
+// A tap on the reveal skips it, then moves on.
+$('app').addEventListener('click', function (e) {
+  if (!$('round').hidden && phase !== 'answer' && !e.target.closest('button, header')) advance();
 });
 $('send').addEventListener('click', advance);
-$('quit').addEventListener('click', openQuit);
-// A tap on the reveal skips it, then moves on. preventDefault keeps the keyboard up.
-$('round').addEventListener('pointerdown', function (e) {
-  if (phase !== 'answer' && e.target !== input && !e.target.closest('button')) e.preventDefault();
-});
-$('round').addEventListener('click', function (e) {
-  if (phase !== 'answer' && !e.target.closest('button')) advance();
-});
+$('quit').addEventListener('click', function () { openQuit(); document.body.classList.add('boxed'); });
+document.addEventListener('visibilitychange', function () { document.body.classList.toggle('away', document.hidden); });
 input.addEventListener('beforeinput', function (e) { if (phase !== 'answer') e.preventDefault(); });
 document.addEventListener('keydown', function (e) {
-  if ($('round').hidden && $('wait').hidden) return;
-  if ($('quitBox').open) return;
-  if (e.key === 'Escape') { e.preventDefault(); openQuit(); return; }
-  if ($('round').hidden || e.isComposing || e.keyCode === 229) return;
+  if ($('round').hidden) return;
+  if ($('quitBox').open || $('helpBox').open) return;
+  if (e.key === 'Escape') { e.preventDefault(); $('quit').click(); return; }
+  if (e.isComposing || e.keyCode === 229) return;
   if (e.target.closest && e.target.closest('button')) return;
   var space = e.key === ' ' && phase !== 'answer';
   if (e.key !== 'Enter' && !space) return;
@@ -596,24 +613,26 @@ document.addEventListener('keydown', function (e) {
   if (!e.repeat) advance();
 });
 
-$('go').addEventListener('click', function () { ac(); playDaily(); });
-$('practice').addEventListener('click', function () { ac(); startPractice(); });
-$('again').addEventListener('click', function () { ac(); startPractice(); });
-$('resume').addEventListener('click', function () { nextRound(); });
+$('go').addEventListener('click', function () { ac(); newGame(); });
+$('again').addEventListener('click', function () { ac(); newGame(); });
 $('home').addEventListener('click', home);
 $('share').addEventListener('click', share);
-$('help').addEventListener('click', function () { $('helpBox').showModal(); });
+$('help').addEventListener('click', function () { document.body.classList.add('boxed'); $('helpBox').showModal(); });
 $('sound').addEventListener('click', function () {
   state.sound = !state.sound; save();
   $('sound').setAttribute('aria-pressed', String(state.sound));
 });
 
+// Seventeen clouds between 100 and 1,520 ft, the big ones faster.
+for (var c = 0; c < 17; c++) {
+  var w = 60 + (c * 47) % 111, secs = 50 - (w - 60) / 110 * 36;
+  var cloud = svg('svg', { 'class': 'cloud', viewBox: '0 0 100 48' });
+  cloud.style.cssText = '--at:' + (10 + c * 8.875) + ';--x:' + (c * 37 + 11) % 92 + '%;--t:' + secs.toFixed(1) +
+    's;--d:-' + ((c * 0.618 + 0.3) % 1 * secs).toFixed(1) + 's;width:' + w + 'px';
+  cloud.appendChild(svg('use', { href: '#cloud' }));
+  $('clouds').appendChild(cloud);
+}
 buildPicker();
-buildWires();
 setBird();
 home();
-// A reload in mid-round picks up where the clock is now.
-var open = dailyNow();
-if (open && !open.done && open.deadline) playDaily();
-setInterval(function () { if (!$('start').hidden) renderStart(); }, 15000);
 })();
