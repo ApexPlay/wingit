@@ -9,7 +9,7 @@ var vm = require('vm');
 var Match = require('./match.js');
 var Deck = require('./deck.js');
 
-var SIZES = { places: 14, science: 11, past: 7, culture: 9, play: 8 };
+var SIZES = { places: 104, science: 100, past: 96, culture: 97, play: 99 };
 var DOMAINS = Object.keys(SIZES);
 var SHARES = [15, 25, 25, 20, 15];
 
@@ -166,13 +166,13 @@ if (!only) {
   ['landlocked-africa', 'equator', 'presidents', 'star-wars', 'amino-acids'].forEach(function (id) {
     ok(ids.has(id), 'bank', 'prompt "' + id + '" (used by a fixed case) is missing');
   });
-  ok(bank.length === 49, 'bank', 'expected 49 prompts, got ' + bank.length);
+  ok(bank.length === 496, 'bank', 'expected 496 prompts, got ' + bank.length);
   DOMAINS.forEach(function (d) {
     var n = bank.filter(function (p) { return p && p.d === d; }).length;
     ok(n === SIZES[d], 'bank', d + ' should have ' + SIZES[d] + ' prompts, has ' + n);
   });
 
-  if (bank.length >= 49) {
+  if (bank.length >= 496) {
     var used = [];
     var seen = new Set();
     var last = new Set();
