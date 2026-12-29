@@ -1393,5 +1393,285 @@ window.BANK=(window.BANK||[]).concat([
   ask:{ "east":"Which league? AL or NL",
        "west":"Which league? AL or NL",
        "central":"Which league? AL or NL" },
-  no:{} }
+  no:{} },
+
+{ id:"open-ball-sport", d:"play", open:true,
+  q:"Name a sport or game played with a ball",
+  rule:"A sport or game in which a ball is essential", src:"Wikipedia: List of ball games", asOf:"2026-12",
+  count:91,
+  a:{
+   1:["Football|soccer|association football","Basketball","Tennis","Baseball","American football|gridiron|nfl","Volleyball","Golf","Cricket","Rugby|rugby union","Table tennis|ping pong|pingpong","Softball"],
+   2:["Dodgeball","Bowling|tenpin bowling|ten pin bowling","Water polo","Handball","Hockey|field hockey","Pool|8 ball|eight ball pool","Netball","Lacrosse","Kickball","Beach volleyball","Pickleball","Snooker","Futsal","Polo","Rounders","Squash","Padel|paddle tennis","Billiards","Croquet"],
+   3:["Rugby league","Australian rules football|afl|aussie rules","Gaelic football","Hurling","Racquetball","Mini golf|crazy golf|minigolf|miniature golf","Foosball|table football","Beach soccer|beach football","Paintball","Four square|4 square","Wiffle ball|wiffleball","Flag football","Spikeball|roundnet","Pinball","Marbles","Wallball|wall ball","Bocce|bocce ball|boccia","Petanque|boules","Lawn bowls|bowls","Teqball","Korfball","Sepak takraw|takraw","Real tennis|jeu de paume"],
+   4:["Fives|eton fives","Pelota|basque pelota|jai alai","Skee ball|skeeball","Canadian football","Touch rugby|touch football","Rugby sevens|sevens","Tee ball|tball|teeball","Stickball","Footgolf","Cycle ball","Horseball","Camogie","Speedball","Tchoukball","Pato","Elephant polo","Chinlone","Kin ball|kinball","Goalball","Bandy"],
+   5:["Floorball","Shinty","Pesapallo","Bossaball","Quidditch|quadball","Calcio Fiorentino","Stoolball","Tamburello","Rackets|racquets","Pushball","Motoball","Underwater rugby","Carom billiards|carom","Gateball","Beach tennis","Fistball","Segway polo","Canoe polo|kayak polo"]
+  },
+  ask:{},
+  no:{"badminton":"Badminton uses a shuttlecock","ice hockey":"Ice hockey uses a puck","ultimate frisbee":"That uses a flying disc"}},
+
+{ id:"open-no-ball-sport", d:"play", open:true,
+  q:"Name a sport played without a ball",
+  rule:"A competitive sport that uses no ball", src:"Wikipedia: List of sports", asOf:"2026-12",
+  count:132,
+  a:{
+   1:["Swimming","Boxing","Gymnastics","Running|track|track and field|athletics","Badminton","Ice hockey","Skateboarding","Wrestling","Karate","Cycling|biking","Skiing","Snowboarding","Surfing","Fencing","Archery","Judo"],
+   2:["Taekwondo","Rowing","Diving","Ice skating|skating","Figure skating","Weightlifting","Rock climbing|climbing|sport climbing|bouldering","Ultimate frisbee|frisbee|ultimate","Sailing","MMA|mixed martial arts|ufc","Formula 1|f1|motor racing|car racing|motorsport","Horse riding|equestrian|horse racing","Sprinting","Marathon","Triathlon","Cheerleading|cheer","Darts","Parkour|free running","BMX","Motocross","Speed skating","Kayaking","Canoeing","Kickboxing","Muay Thai|thai boxing","Jiu jitsu|bjj|brazilian jiu jitsu","Sumo|sumo wrestling","Shooting"],
+   3:["Bobsleigh|bobsled","Luge","Curling","Roller skating","Chess","Esports|e sports","Breakdancing|breaking","Dance|dancing","Long jump","High jump","Pole vault","Javelin","Shot put","Discus","Hurdles","Skeleton","Biathlon","Ski jumping","Water skiing","Wakeboarding","Windsurfing","Kitesurfing","Rodeo","Powerlifting","Bodybuilding","Arm wrestling","Tug of war","Orienteering","Disc golf","Fishing|angling","Scuba diving","Skydiving","Paragliding"],
+   4:["Kendo","Capoeira","Kung fu","Drag racing","Rally|rallying","Karting|go karting","Hammer throw","Decathlon","Trampolining|trampoline","Synchronised swimming|artistic swimming|synchronized swimming","Cross country","Laser tag","Kabaddi","Cornhole","Aikido","Sambo","Ringette","Modern pentathlon|pentathlon","Heptathlon","Race walking|racewalking","Sled dog racing|dog sledding|mushing","Hang gliding","Gliding","Bungee jumping","BASE jumping","Wingsuit flying|wingsuiting","Snowmobiling","Snowshoeing","Ice climbing"],
+   5:["Freediving","Spearfishing","Dragon boat racing|dragon boat","Yacht racing|yachting","Speed stacking|cup stacking","Highlining|slacklining","Sandboarding","BMX freestyle","Highland games","Caber toss","Axe throwing","Horseshoes","Quoits","Ringtoss|ring toss","Pigeon racing","Drone racing","Speedcubing|cube solving","Ski cross|skicross","Mountain biking","Inline skating|rollerblading","Scootering|scooter riding","Jump rope|skipping|skipping rope","Yoga","Aerobics","Pole sport","Woodchopping|lumberjack sports"]
+  },
+  ask:{"jumping":"Which jumping sport?","racing":"What kind of racing?","throwing":"Which throwing event?","martial arts":"Which martial art?"},
+  no:{}},
+
+{ id:"open-ing-sport", d:"play", open:true,
+  q:"Name a sport or activity ending in \"ing\"",
+  rule:"A physical sport or outdoor activity whose usual name ends in ing", src:"Wikipedia: List of sports", asOf:"2026-12",
+  count:126,
+  a:{
+   1:["Swimming","Running","Boxing","Skiing","Skateboarding","Surfing","Cycling","Bowling","Snowboarding","Wrestling","Diving","Dancing","Skating","Fishing","Fencing"],
+   2:["Rowing","Climbing","Skipping","Sailing","Jogging","Walking","Hiking","Kayaking","Canoeing","Horse riding|riding","Weightlifting","Cheerleading","Shooting","Kickboxing","Sprinting","Skydiving","Bungee jumping","Rock climbing","Ice skating","Curling","Hurling","Camping","Biking","Scootering","Rollerblading|inline skating","Roller skating","Figure skating"],
+   3:["Speed skating","Water skiing","Wakeboarding","Windsurfing","Paddleboarding|paddle boarding","Scuba diving","Snorkelling|snorkeling","Rafting|white water rafting","Sledding|sledging","Trampolining","Breakdancing","Ski jumping","Vaulting","Race walking","Powerlifting","Bodybuilding","Arm wrestling","Sumo wrestling","Bouldering","Mountaineering","Mountain biking","Parachuting","Kitesurfing|kiteboarding","Bodyboarding","Paragliding","Hang gliding","Gliding","Orienteering","Trekking","Backpacking","Abseiling"],
+   4:["Rappelling","Caving","Potholing","Freediving","Spearfishing","Go karting|karting","Rallying","Drag racing","Motor racing|racing","Horse racing","Yachting","Boating","Punting","Tumbling","Juggling","Unicycling","Snowshoeing","Ice climbing","Ziplining|zip lining","Parasailing","Sandboarding","Tobogganing","Canyoning|canyoneering","Coasteering","Geocaching","Slacklining|highlining","Snowmobiling","Skijoring"],
+   5:["Mushing|dog sledding","Ballooning|hot air ballooning","Angling","Sculling","Showjumping|show jumping","Steeplechasing","Trail running","Cross country skiing","BASE jumping","Wingsuiting","Zorbing","Tubing","Skimboarding","Wakesurfing","Bobsledding|bobsleighing","Speedcubing","Cup stacking|stacking|sport stacking","Woodchopping","Fell running","Birdwatching|birding","Ski mountaineering","Deadlifting","Plogging","Skysurfing","Foraging"]
+  },
+  ask:{"hunting":"That one is not in this list. Try another"},
+  no:{}},
+
+{ id:"open-olympic-sport", d:"play", open:true,
+  q:"Name a Summer Olympics sport",
+  rule:"Sports or disciplines that have awarded Summer medals, or are confirmed for 2028", src:"Wikipedia: Olympic sports", asOf:"2026-12",
+  count:66,
+  a:{
+   1:["Swimming","Athletics|track and field|track","Basketball","Football|soccer","Gymnastics|artistic gymnastics","Volleyball","Tennis","Boxing"],
+   2:["Diving","Archery","Fencing","Judo","Golf","Cycling","Weightlifting","Wrestling","Table tennis|ping pong","Badminton","Skateboarding","Surfing","Water polo","Rowing","Beach volleyball","Taekwondo","Rugby|rugby sevens","Baseball"],
+   3:["Handball","Hockey|field hockey","Shooting","Sailing","Triathlon","Equestrian|horse riding","Karate","Sport climbing|climbing|bouldering","Breaking|breakdancing","Canoeing|canoe|canoe sprint|canoe slalom","Kayaking|kayak","Softball","BMX|bmx racing|bmx freestyle","Trampoline|trampolining","Artistic swimming|synchronised swimming|synchronized swimming","Rhythmic gymnastics","Cricket","Flag football"],
+   4:["Squash","Lacrosse","Modern pentathlon|pentathlon","3x3 basketball|3 on 3 basketball","Mountain biking|mountain bike","Track cycling","Road cycling","Marathon swimming|open water swimming","Dressage","Show jumping|jumping","Eventing","Tug of war","Polo"],
+   5:["Croquet","Roque","Rackets","Jeu de paume|real tennis","Basque pelota|pelota","Water motorsports|powerboating|motorboating","Figure skating","Ice hockey","Equestrian vaulting|vaulting"]
+  },
+  ask:{"100m":"Name the sport, not the event","sprinting":"Name the sport, not the event","running":"Name the sport, not the event","long jump":"Name the sport, not the event","high jump":"Name the sport, not the event","javelin":"Name the sport, not the event","marathon":"Name the sport, not the event","pole vault":"Name the sport, not the event","shot put":"Name the sport, not the event","hurdles":"Name the sport, not the event","discus":"Name the sport, not the event"},
+  no:{}},
+
+{ id:"open-ice-snow", d:"play", open:true,
+  q:"Name a sport or activity done on ice or snow",
+  rule:"A sport or pastime that normally takes place on ice or snow", src:"Wikipedia: Winter sports", asOf:"2026-12",
+  count:63,
+  a:{
+   1:["Skiing","Snowboarding","Ice skating|skating","Ice hockey|hockey","Figure skating","Sledding|sledging|sled|sledge|sleigh riding","Speed skating","Curling"],
+   2:["Bobsleigh|bobsled|bobsledding|bobsleighing","Luge","Ski jumping","Snowball fight|snowballing","Building a snowman|snowman building","Tobogganing|toboggan","Skeleton","Biathlon","Cross country skiing|nordic skiing|cross country","Alpine skiing|downhill skiing|downhill","Snowmobiling|snowmobile|skidoo","Ice fishing","Dog sledding|sled dog racing|mushing|dog sled"],
+   3:["Ice climbing","Slalom|giant slalom","Freestyle skiing|moguls","Short track|short track speed skating","Snow tubing|tubing","Ice dancing|ice dance","Snowshoeing","Nordic combined","Ski mountaineering|skimo","Ski cross|skicross","Snowboard cross","Halfpipe","Slopestyle","Big air","Bandy","Broomball"],
+   4:["Ringette","Ice sculpting|ice carving","Speed skiing","Ski touring","Heliskiing|heli skiing","Ice swimming","Aerials|aerial skiing","Para ice hockey|sledge hockey|sled hockey","Skijoring","Ice yachting|ice boating|ice sailing","Snowkiting|snow kiting","Telemark skiing|telemark","Snowblading|skiboarding"],
+   5:["Crokicurl","Ice stock sport|eisstock","Snowscoot|snow bike","Ice cross|crashed ice","Synchronised skating|synchronized skating","Winter triathlon","Ski orienteering","Airboarding","Monoskiing|monoski","Snow golf","Kicksledding|kicksled","Yukigassen","Mountaineering"]
+  },
+  ask:{"snow":"Which snow sport?","ice":"Which ice sport?"},
+  no:{}},
+
+{ id:"open-stick-sport", d:"play", open:true,
+  q:"Name a sport played with a bat, racket or stick",
+  rule:"Players hold a bat, racket, club, cue, mallet or stick to play", src:"Wikipedia: List of bat-and-ball games", asOf:"2026-12",
+  count:71,
+  a:{
+   1:["Tennis","Baseball","Cricket","Hockey|field hockey","Badminton","Golf","Ice hockey","Table tennis|ping pong|pingpong","Softball"],
+   2:["Lacrosse","Squash","Pool|8 ball","Snooker","Rounders","Polo","Pickleball","Padel|paddle tennis","Racquetball","Billiards","Croquet","Hurling","Mini golf|crazy golf|minigolf|miniature golf","Tee ball|tball|teeball"],
+   3:["Stickball","Wiffle ball|wiffleball","Floorball","Street hockey|road hockey","Roller hockey|inline hockey","Beach tennis","Swingball|tetherball","Curling","Shinty","Camogie","Bandy","Real tennis","Rackets|racquets","Pelota|basque pelota|jai alai","Air hockey","Kendo","Underwater hockey|octopush","Ringette"],
+   4:["Broomball","Cycle polo|bike polo","Canoe polo","Elephant polo","Carom billiards|carom","Frontenis","Platform tennis","Speedminton|crossminton","Gateball","Stoolball","Pesapallo","Lapta","Gilli danda|gillidanda","Vigoro","Oina","Tipcat"],
+   5:["Polocrosse","Segway polo","Snow polo","Knotty","Trugo","Woodball","Unicycle hockey","Tamburello","Pitch and putt","Speed golf","Box lacrosse","French cricket","Beach cricket","Quidditch|quadball"]
+  },
+  ask:{},
+  no:{"fencing":"Fencing uses a sword","pole vault":"Pole vault is not played with a bat, racket or stick","football":"Football uses no bat or stick","basketball":"Basketball uses no bat or stick"}},
+
+{ id:"open-martial-art", d:"play", open:true,
+  q:"Name a martial art or combat sport",
+  rule:"A recognised fighting style, martial art or combat sport", src:"Wikipedia: List of martial arts", asOf:"2026-12",
+  count:77,
+  a:{
+   1:["Karate","Boxing","Judo","Kung fu|gongfu","Taekwondo|tae kwon do","Wrestling","MMA|mixed martial arts","Kickboxing","Muay Thai|thai boxing"],
+   2:["Jiu jitsu|jujutsu|ju jitsu|jujitsu","Sumo|sumo wrestling","Fencing","Kendo","Brazilian jiu jitsu|bjj","Krav maga","Aikido","Capoeira","Tai chi|taiji|taijiquan","Wing chun","Ninjutsu|ninjitsu","Jeet kune do","Sambo","Wushu","Kyudo","Iaido"],
+   3:["Kenjutsu","Hapkido","Savate|french boxing","Arnis|eskrima|escrima|kali","Greco-Roman wrestling","Freestyle wrestling","Shaolin kung fu|shaolin","Silat|pencak silat","Kalaripayattu|kalari","Sanda|sanshou","Tang soo do","Kyokushin","Shotokan","Lethwei","Bokator","Vovinam","Pankration","Glima","Catch wrestling","Submission grappling|grappling"],
+   4:["Naginata|naginatajutsu","Bojutsu","Hung gar","Bajiquan","Xingyi|xing yi","Baguazhang|bagua","Kenpo|kempo","Systema","Taekkyeon","Ssireum","Bokh|mongolian wrestling","Kurash","Schwingen","Gatka","Silambam","Kushti|pehlwani","Laamb|senegalese wrestling"],
+   5:["Dambe","Kuk sool won","Shorinji kempo","Goju ryu","Wado ryu","Shito ryu","Pradal serey","Shuai jiao","Zui quan|drunken fist|drunken boxing","HEMA|historical european martial arts","Bartitsu","Luta livre","Bando","Thang ta","Yawara"]
+  },
+  ask:{"wrestle":"Which wrestling?"},
+  no:{}},
+
+{ id:"open-water-sport", d:"play", open:true,
+  q:"Name a water sport",
+  rule:"A sport or recreation done in, on or under water", src:"Wikipedia: Water sports", asOf:"2026-12",
+  count:65,
+  a:{
+   1:["Swimming","Surfing","Diving","Water polo","Water skiing|waterskiing","Kayaking","Canoeing","Rowing"],
+   2:["Sailing","Scuba diving|scuba","Snorkelling|snorkeling","Jet skiing|jet ski|jetski","Wakeboarding","Windsurfing","Paddleboarding|paddle boarding|sup","Rafting|white water rafting","Synchronised swimming|artistic swimming|synchronized swimming","Fishing|angling","Kitesurfing|kiteboarding","Bodyboarding|boogie boarding","Freediving|free diving"],
+   3:["Cliff diving|high diving","Parasailing","Triathlon","Open water swimming|marathon swimming","Skimboarding","Tubing","Water aerobics|aqua aerobics","Dragon boat racing|dragon boat","Powerboating|powerboat racing|speedboat racing","Yachting|yacht racing","Underwater hockey|octopush","Underwater rugby","Spearfishing","Wakesurfing","Canoe polo|kayak polo","Canoe slalom","Canoe sprint"],
+   4:["Coasteering","Canyoning","Finswimming","Lifesaving|surf lifesaving","Aquathlon","Outrigger canoeing|outrigger","Sculling","Punting","Flyboarding","Knee boarding|kneeboarding","Barefoot skiing|barefooting","Cave diving","Underwater orienteering","Underwater football"],
+   5:["Aquabike","Surf kayaking","Riverboarding","Hydrofoiling|foiling","Wing foiling|wingfoiling","Banana boating|banana boat","Ice swimming|cold water swimming","Splashdiving","Bodysurfing","Sea kayaking","Gondola racing|regatta","Water volleyball|waterball","Water basketball"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-sport-wear", d:"play", open:true,
+  q:"Name something worn to play a sport",
+  rule:"Clothing, footwear or protective gear worn during a sport", src:"Common sports equipment", asOf:"2026-12",
+  count:102,
+  a:{
+   1:["Helmet|hard hat","Shin pads|shin guards|shinpads","Gloves","Goggles","Shorts","Jersey|shirt|kit top|t shirt|tshirt","Socks","Cleats|football boots|boots|studs|soccer cleats","Sneakers|trainers|running shoes|shoes|tennis shoes|basketball shoes","Knee pads|kneepads","Elbow pads","Mouthguard|gumshield|mouth guard"],
+   2:["Boxing gloves","Swimsuit|swimming costume|bathing suit|swimwear","Swim cap|swimming cap","Headband","Wristband|sweatband","Cap|baseball cap|hat","Skates|ice skates","Life jacket|life vest|buoyancy aid","Shoulder pads","Wetsuit","Leotard","Swim trunks|trunks|swimming trunks","Leggings","Sports bra","Chest protector|body armor|body armour|chest guard","Cup|box|groin guard","Harness","Visor","Sunglasses","Face mask|mask","Goalkeeper gloves|goalie gloves","Baseball glove|mitt|catchers mitt"],
+   3:["Belt","Gi|dobok|karate uniform|judogi","Bib|pinnie|training bib","Tracksuit","Hoodie","Jacket","Skirt|skort","Vest|tank top|singlet","Head guard|headgear","Climbing shoes","Flippers|fins","Spikes|running spikes","Roller skates|rollerblades","Ski boots","Armband|captain armband","Scrum cap","Pads|leg pads|batting pads","Arm sleeve|compression sleeve|sleeve","Base layer|compression shirt|skins","Tights","Dress","Polo shirt","Snorkel","Nose clip","Earplugs|ear plugs"],
+   4:["Parachute","Skis","Snowboard","Snowboard boots","Balaclava","Beanie","Board shorts","Rash guard|rash vest","Jodhpurs|breeches","Riding boots","Batting gloves","Golf glove","Weightlifting belt|lifting belt","Wrist guards|wrist wraps","Ankle brace|ankle support","Neck guard","Thigh pads","Hand wraps|boxing wraps","Kendo armor|bogu|armour|armor","Hakama","Mawashi","Drysuit","Wingsuit"],
+   5:["Ski suit|salopettes|ski pants","Robe|boxing robe|bathrobe","Sliding shorts","Eye black","Finger tape|tape|kinesiology tape","Grip socks","Watch|smartwatch|fitness tracker","Heart rate monitor","Race number|number","Chalk bag","Undershirt","Waders","Blocker","Fencing jacket|plastron","Breastplate","Sweatpants|joggers|jogging bottoms","Sweatshirt|jumper","Raincoat|waterproofs","Sandals|slides|crocs","Water shoes"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-ride", d:"play", open:true,
+  q:"Name something you can ride just for fun",
+  rule:"A vehicle, animal, board, toy or fairground ride that a person rides", src:"Common knowledge: leisure rides", asOf:"2026-12",
+  count:101,
+  a:{
+   1:["Bicycle|bike|cycle","Skateboard","Scooter|kick scooter","Horse","Roller coaster|rollercoaster","Carousel|merry go round","Motorbike|motorcycle","Ferris wheel|big wheel","Go kart|kart|gokart","Surfboard|surf","Snowboard","Sled|sledge|toboggan|sleigh"],
+   2:["Quad bike|atv|quad|four wheeler","Jet ski|jetski","Pony","Dodgems|bumper cars","Unicycle","Dirt bike","Hoverboard","BMX","Mountain bike","Tricycle|trike","Zipline|zip wire|zip line|flying fox","Donkey","Camel","Elephant","Rollerblades|inline skates","Roller skates","Electric scooter|e scooter","Electric bike|e bike|ebike","Balance bike","Pogo stick","Space hopper|hoppity hop"],
+   3:["Rocking horse","Swing","Slide","Seesaw|teeter totter","Water slide","Log flume","Teacups|waltzer","Drop tower","Pirate ship|swinging ship","Ghost train","Monorail","Train|miniature train|steam train","Longboard","Banana boat","Boat","Segway","Onewheel","Heelys","Electric unicycle","Penny board","Waveboard|ripstik","Skimboard","Bodyboard|boogie board","Paddleboard","Tandem|tandem bike","Penny farthing"],
+   4:["Go cart|soapbox|soap box cart","Snowmobile|skidoo","Gondola","Cable car|chairlift|ski lift","Hot air balloon","Chairoplane|swing carousel|wave swinger","Helter skelter","Tilt a whirl","Scrambler","Mechanical bull","Ride on car|ride on toy","Wagon|cart","Carriage|horse and carriage","Ostrich","Mule","Recumbent bike|recumbent","Pedal car","Pedalo|paddle boat|pedal boat","Kayak","Canoe","Inner tube|tube","Rubber ring"],
+   5:["Hovercraft","Land yacht|sand yacht","Mountainboard","Snow scooter","Ski bike","Hang glider","Glider","Rickshaw","Golf cart|golf buggy","Buggy|dune buggy","Snakeboard","Caster board","Drift trike","Orbit wheel|orbitwheel","Spinning top ride|gravitron","Simulator","Alpine slide|toboggan run","Sky swing|giant swing","Monster truck","Car"]
+  },
+  ask:{"board":"Which board?","ride":"Which ride?","animal":"Which animal?"},
+  no:{}},
+
+{ id:"open-toy", d:"play", open:true,
+  q:"Name a toy",
+  rule:"A plaything or well-known toy brand", src:"Wikipedia: List of toys", asOf:"2026-12",
+  count:161,
+  a:{
+   1:["LEGO|legos","Teddy bear|teddy","Doll|dolly","Ball","Yo-yo","Barbie","Toy car|car","Action figure","Kite","Hot Wheels","Frisbee","Skateboard","Scooter","Jigsaw|jigsaw puzzle|puzzle","Rubik's Cube|rubiks cube","Play-Doh|playdough|play dough","Slinky","Nerf gun|nerf|nerf blaster|blaster","Fidget spinner"],
+   2:["Water gun|water pistol|super soaker","Building blocks|blocks","Bicycle|bike","Hula hoop","Jump rope|skipping rope","Marbles","Spinning top","Stuffed animal|soft toy|plush|plushie|cuddly toy","Furby","Tamagotchi","Beyblade","Pop It|popit","Slime","Bubbles|bubble wand","Robot","Train set|toy train","Dolls house|dollhouse","Rocking horse","Trampoline","Pogo stick","Transformers","Mr. Potato Head|potato head","Etch A Sketch","Bouncy ball","Squishmallows|squishmallow","Lego Duplo|duplo","Playmobil","Magic 8 Ball","Drone","Remote control car|rc car","Fidget cube","Jenga","Trading cards|pokemon cards","Polly Pocket","Plasticine"],
+   3:["Sylvanian Families|calico critters","My Little Pony","Bratz","L.O.L. Surprise|lol surprise|lol doll","American Girl","Monster High","Funko Pop","Meccano","K'Nex","Magna-Tiles|magnetic tiles","Kinetic sand","Water balloons|water balloon","Glider|paper plane|paper airplane","Boomerang","Jack in the box","Kaleidoscope","Stretch Armstrong","Silly Putty","Koosh ball","Diabolo","Ball in a cup|kendama|cup and ball","Jacks","Pinwheel|windmill","Sandbox|sandpit","Bucket and spade","Toy soldiers|army men","Puppet","Marionette","Sock puppet","Music box","Crayons","Easy Bake Oven","Lite Brite","Spirograph","View-Master","Speak and Spell","Tonka|tonka truck","Scalextric|slot cars","Subbuteo","Thomas the Tank Engine"],
+   4:["Paw Patrol toys|paw patrol","Care Bear|care bears","Cabbage Patch Kid|cabbage patch doll","Beanie Baby|beanie babies","Tickle Me Elmo","Action Man","G.I. Joe|gi joe","Matchbox cars|matchbox","Lincoln Logs","Tinkertoy","Abacus","Shape sorter","Rattle","Play kitchen|toy kitchen","Cash register","Walkie talkie","Balloon","Zoetrope","Newton's cradle|newtons cradle","Gyroscope","Jumping jack","Matryoshka|russian doll|nesting doll","Pull along toy|pull toy","Stacking rings","Devil sticks","Skip it","Moon shoes","Space hopper","Stilts","Poi","Chatter phone|toy phone","Barrel of monkeys","Pin art","Sea monkeys","Ant farm"],
+   5:["Chemistry set","Microscope","Telescope","Model kit|airfix","Rainbow Loom|loom bands","Pogs","Tech Deck|fingerboard","Zuru","Hatchimals","Shopkins","Tracy Island","Zhu Zhu Pets","Bop It","Simon","Giga Pet","Micro Machines","Mighty Max","Trolls|troll doll","Weebles","Sit and spin","Kerplunk","Perplexus","Whirligig","Pop gun|popgun","Hoverboard","Swing","Slide","Rocket|stomp rocket","Orbeez","Labubu","Speed cube","Clackers"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-playground-thing", d:"play", open:true,
+  q:"Name something you find in a playground",
+  rule:"Equipment, features, markings or play items common in children's playgrounds and school yards", src:"Common knowledge: playgrounds", asOf:"2026-12",
+  count:103,
+  a:{
+   1:["Swing|swings|swing set","Slide","Seesaw|teeter totter","Monkey bars","Sandpit|sandbox|sand","Roundabout|merry go round","Climbing frame|jungle gym","Bench|seat","Climbing wall|rock wall","Spring rider|spring horse|rocker","Zipline|zip wire|flying fox","Tyre swing|tire swing"],
+   2:["Ladder","Hopscotch","Basketball hoop|hoop|basketball court","Trees|tree","Fence|fencing","Gate","Bin|trash can|rubbish bin|trash","Children|kids","Grass","Rope ladder","Climbing net|cargo net|net","Fireman's pole|fire pole|firemans pole|pole","Balance beam","Stepping stones","Bridge|rope bridge|wobbly bridge","Tunnel|crawl tunnel","Playhouse|wendy house","Fort|castle","Tower","Rings|gym rings","Trapeze bar","Climbing rope|rope"],
+   3:["Wood chips|woodchips|bark|bark chips|mulch","Rubber flooring|rubber mat|mats","Water fountain|drinking fountain","Goalposts|goal|football goal","Climbing dome|dome","Spinner","Ball","Parents","Picnic table","Trampoline","Basket swing|nest swing|web swing","Baby swing","Tyres|tires","Logs","Steps|stairs","Platform","Steering wheel","Telescope","Talk tube|speaking tube","Noughts and crosses board|tic tac toe","Music panel|chimes|xylophone","Chalk","Jump rope|skipping rope","Four square","Painted lines|markings","Tetherball"],
+   4:["Shade|shelter","Sign","Flowers","Path","Wall","Water play|water pump|splash pad","Digger|sand digger","Bike rack","Overhead ladder","Parallel bars","Pull up bar|chin up bar","Horizontal bar|turning bar","Spider web|spiders web","Climbing pyramid|pyramid","Teepee|wigwam","Boat|pirate ship","Train","Rocket","Drum|drums","Abacus","Mirror","Maze"],
+   5:["Table tennis table","Outdoor gym","Skate ramp|skate park","Mud kitchen","Planter","Buddy bench","Lamp post","Puddle","Birds|pigeons","Leaves","Stones|rocks","Stage","Gazebo","Toilets","Ice cream van","Roller slide","Crash mat","Stilts","Hula hoop","Scooter","Netball post"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-card-game", d:"play", open:true,
+  q:"Name a card game",
+  rule:"A named family game played with any kind of cards", src:"Wikipedia: List of card games", asOf:"2026-12",
+  count:93,
+  a:{
+   1:["Uno","Go Fish","Snap","Solitaire|patience|klondike","War","Crazy Eights|crazy 8s","Old Maid","Exploding Kittens","Speed","Spit","Rummy"],
+   2:["Cheat|bluff|i doubt it","Pokemon Trading Card Game|pokemon|pokemon cards|pokemon tcg","Magic: The Gathering|magic|mtg","Yu-Gi-Oh|yugioh","Hearts","Spades","President|scum","Slapjack","Bridge","Gin Rummy|gin","Cribbage","Euchre","Whist","Skip-Bo","Phase 10","Sevens|fan tan","Trumps|top trumps","Pairs|memory|concentration","Egyptian Ratscrew|egyptian rat screw|ers","Sleeping queens"],
+   3:["Palace","Nertz|nerts|pounce","FreeCell","Spider Solitaire","Beggar My Neighbour|beggar thy neighbour","Sushi Go","Love Letter","Dobble|spot it","Skyjo","Monopoly Deal","Spoons","Pinochle","Canasta","Gwent","Hearthstone","Marvel Snap","Lorcana|disney lorcana","One Piece Card Game|one piece","Big Two|big 2","Tien Len|thirteen","Durak","Golf","Garbage|trash"],
+   4:["Newmarket","Bezique","Piquet","Skat","Set","Mafia|werewolf","Coup","The Mind","Belote","Scopa","Briscola","Tarot","Sheepshead","Doppelkopf","Tichu","Schnapsen","Ombre","Loo","Napoleon|nap","Mau Mau","Switch"],
+   5:["Knockout Whist","Contract Whist","Five Hundred|500","Accordion","Pyramid","Wizard","Fluxx","Munchkin","Bohnanza","Dutch Blitz","Racko|rack o","Happy Families","Kemps","Snip Snap Snorem","Hanabi","No Thanks","Unstable Unicorns","Here to Slay"]
+  },
+  ask:{"21":"That one is not in this list. Try another","poker":"That one is not in this list. Try another","texas holdem":"That one is not in this list. Try another","texas hold em":"That one is not in this list. Try another","blackjack":"That one is not in this list. Try another","black jack":"That one is not in this list. Try another","twenty one":"That one is not in this list. Try another","pontoon":"That one is not in this list. Try another","baccarat":"That one is not in this list. Try another","brag":"That one is not in this list. Try another","three card brag":"That one is not in this list. Try another","teen patti":"That one is not in this list. Try another","faro":"That one is not in this list. Try another","kings":"That one is not in this list. Try another","kings cup":"That one is not in this list. Try another","ring of fire":"That one is not in this list. Try another","cards against humanity":"That one is not in this list. Try another","red flags":"That one is not in this list. Try another","what do you meme":"That one is not in this list. Try another"},
+  no:{}},
+
+{ id:"open-board-game", d:"play", open:true,
+  q:"Name a board game",
+  rule:"A family tabletop game, published or traditional", src:"Wikipedia: List of board games; BoardGameGeek", asOf:"2026-12",
+  count:158,
+  a:{
+   1:["Monopoly","Chess","Checkers|draughts","Scrabble","Cluedo|clue","Snakes and Ladders|chutes and ladders","Game of Life|life","Connect 4|connect four","Battleship|battleships","Risk","Sorry","Candy Land|candyland","Guess Who","Operation","Ludo","Trivial Pursuit","Jenga","Mouse Trap","Backgammon"],
+   2:["Catan|settlers of catan","Chinese Checkers","Pictionary","Trouble","Frustration","Ticket to Ride","Go|weiqi|baduk","Mancala","Othello|reversi","Tic Tac Toe|noughts and crosses","Dominoes","Mahjong","Yahtzee","Parcheesi","Dungeons and Dragons|dnd|d and d","Stratego","Pandemic","Carcassonne","Codenames","Articulate","Taboo","Boggle","Charades","Twister","Hungry Hungry Hippos","Cranium","Blokus","Rummikub","Azul","Mastermind","Nine Men's Morris|mill","Perfection","Hangman"],
+   3:["Don't Wake Daddy","Kerplunk","Bingo","Shogi|japanese chess","Xiangqi|chinese chess","Dixit","Splendor","7 Wonders","Wingspan","Gloomhaven","Dominion","Agricola","Terraforming Mars","Scythe","Twilight Imperium","Axis and Allies","Diplomacy","Acquire","Power Grid","Puerto Rico","Small World","King of Tokyo","Kingdomino","Patchwork","Quoridor","Qwirkle","Sequence","Upwords","Scattergories","Balderdash","Scotland Yard","Forbidden Island","Forbidden Desert","Betrayal at House on the Hill|betrayal","Mysterium","Arkham Horror","Root","Everdell","Cascadia","Dobble"],
+   4:["Carrom","Pachisi","Senet","Hex","Halma","Fox and Geese","Gomoku|five in a row","Telestrations","Ubongo","Santorini","Onitama","Tsuro","Hive","Quarto","Isolation","Abalone","Pente","Royal Game of Ur|ur","Hnefatafl|tafl","Game of the Goose|goose","Tak","The Resistance","Avalon","Brass|brass birmingham","Ark Nova","Spirit Island","Great Western Trail","Castles of Burgundy","Viticulture","Lords of Waterdeep","Eldritch Horror","Cosmic Encounter","HeroQuest","Warhammer|warhammer 40000","Talisman"],
+   5:["Fireball Island","Crossfire","Downfall","Bananagrams","Junior Monopoly","Heads Up","Wits and Wagers","Just One","Wavelength","Decrypto","Sagrada","Photosynthesis","Century","Takenoko","Tokaido","Lost Cities","Ingenious","Labyrinth|amazing labyrinth","Crokinole","Shut the Box","Tumblin Monkeys","Buckaroo","Pop Up Pirate","Game of Thrones","Exit","Unlock","Sherlock Holmes Consulting Detective","Monikers","Concept","Sonar|captain sonar","Obama Llama"]
+  },
+  ask:{"secret hitler":"That one is not in this list. Try another"},
+  no:{}},
+
+{ id:"open-playground-game", d:"play", open:true,
+  q:"Name a playground or party game",
+  rule:"A children's or family game played in person without a screen", src:"Wikipedia: List of traditional children's games", asOf:"2026-12",
+  count:112,
+  a:{
+   1:["Tag|tig|it|catch","Hide and Seek","Hopscotch","Red Light Green Light|statues|grandmothers footsteps","Truth or Dare","Simon Says","Musical Chairs","Dodgeball","Freeze Tag|stuck in the mud","Duck Duck Goose","Capture the Flag","Hot Potato","Jump Rope|skipping"],
+   2:["Red Rover|british bulldog|bulldog","Four Square","What's the Time Mr Wolf|whats the time mister wolf","Sardines","Rock Paper Scissors","Charades","Manhunt","Kick the Can","Marco Polo","Heads Up Seven Up|heads down thumbs up","Hangman","Sleeping Lions|dead lions","Musical Statues","Pass the Parcel","Limbo","Twister","Piggy in the Middle|monkey in the middle|keep away","Tug of War","Leapfrog","Marbles","Conkers","Mafia|werewolf","Telephone|chinese whispers|broken telephone","Chase"],
+   3:["I Spy","Twenty Questions|20 questions","Would You Rather","Two Truths and a Lie","The Floor Is Lava|floor is lava","Cops and Robbers","Sharks and Minnows","Thumb War|thumb wrestling","Pin the Tail on the Donkey","Sack Race","Egg and Spoon Race","Wall Ball|wallball","Knockout","Cat's Cradle","Blind Man's Bluff","London Bridge","Ring a Ring o Roses|ring around the rosie","Lemonade","Concentration","Ghost in the Graveyard","Sevens Up","Kerby|curby|cuppy","Wheelbarrow Race","Three Legged Race|3 legged race","Apple Bobbing|bobbing for apples","Scavenger Hunt|treasure hunt","Elastics|chinese jump rope|french skipping","Jacks|knucklebones","Blind man's buff"],
+   4:["Pat a Cake","Down by the Banks","Slide|slaps|hot hands|red hands","Ninja","Zip Zap Zop|zip zap boing","Fortunately Unfortunately","The Game","Sleeping Bunnies","Oranges and Lemons","The Farmer in the Dell|the farmers in his den","Animal Vegetable Mineral","Cat and Mouse","Octopus Tag","Zombie Tag","TV Tag","Shadow Tag","Toilet Tag","Poison Ball","Prisoner Ball","Nukem|newcomb","Donkey","SPUD","Pickle|running bases","King of the Hill"],
+   5:["Follow the Leader","Mother May I","Sticks|chopsticks","Evolution","Mingle","Ddakji","Dalgona|honeycomb","Gonggi","Kabaddi","Kho Kho","Seven Stones|pithu|lagori","Gilli Danda","Flashlight Tag|torch tag","Forty Forty|40 40","Block 123|1 2 3 block","Polo","Mannequin","Wax Museum","Four Corners","Silent Ball","Around the World","Stacks On|pile on"]
+  },
+  ask:{"spin the bottle":"That one is not in this list. Try another","never have i ever":"That one is not in this list. Try another","seven minutes in heaven":"That one is not in this list. Try another","kiss marry kill":"That one is not in this list. Try another","paranoia":"That one is not in this list. Try another","murder in the dark":"That one is not in this list. Try another","wink murder":"That one is not in this list. Try another","winking assassin":"That one is not in this list. Try another","beer pong":"That one is not in this list. Try another"},
+  no:{}},
+
+{ id:"open-lego-theme", d:"play", open:true,
+  q:"Name a LEGO theme",
+  rule:"An official LEGO product theme or licensed line, current or retired", src:"Brickset: LEGO themes", asOf:"2026-12",
+  count:123,
+  a:{
+   1:["Star Wars","Ninjago","City","Harry Potter","Friends","Technic","Marvel|marvel super heroes|super heroes","Minecraft","Duplo","Creator|creator 3 in 1","Speed Champions","Architecture","Super Mario|mario","Jurassic World|jurassic park","Disney|disney princess"],
+   2:["DC|dc super heroes|batman","Icons|creator expert","Ideas|cuusoo","Lord of the Rings","Bionicle","Chima|legends of chima","Botanicals|botanical collection|flowers","Sonic|sonic the hedgehog","Animal Crossing","Fortnite","Mindstorms","Classic","Castle","Space","Pirates","DOTS|dots","Art","Monkie Kid","Indiana Jones","Pirates of the Caribbean","The Lego Movie|lego movie","Nexo Knights","Hidden Side","Elves","Dreamzzz","Hero Factory"],
+   3:["Ghostbusters","Stranger Things","Brickheadz","Toy Story","The Simpsons|simpsons","Overwatch","Avatar","Wicked","Vidiyo","Serious Play","Boost","Spike|education spike","Trains|train","Seasonal","Minifigures|collectable minifigures","Power Miners","Atlantis","Agents","Ultra Agents","Kingdoms","Mars Mission","Aqua Raiders","Pharaohs Quest","Alien Conquest","Monster Fighters","Ninja","Western","Adventurers","Aquazone","Rock Raiders"],
+   4:["Exo-Force","Knights Kingdom","Vikings","Sports","Racers","Belville","Fabuland","Scala","Clikits","Galidor","Znap","Slizer|throwbots","RoboRiders","Time Cruisers","Insectoids","UFO","M:Tron|mtron","Blacktron","Ice Planet","Spyrius","Unitron","Alpha Team","Dino Attack","Dino 2010|dino","World Racers","Cars","Teenage Mutant Ninja Turtles|tmnt|ninja turtles"],
+   5:["The Hobbit|hobbit","The Lone Ranger|lone ranger","Prince of Persia","SpongeBob|spongebob squarepants","Unikitty","Powerpuff Girls","Trolls","Angry Birds","Scooby Doo","Minions","Spider-Man","Speed Racer","Studios","Island Xtreme Stunts","Town","Forma","Gabby's Dollhouse","Bluey","One Piece","Formula 1|f1","Primo","Quatro","Homemaker","Model Team","Juniors|4 plus"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-game-console", d:"play", open:true,
+  q:"Name a video game console",
+  rule:"Home consoles and handhelds, any maker or era", src:"Wikipedia: List of video game consoles", asOf:"2026-12",
+  count:104,
+  a:{
+   1:["PlayStation 5|ps5","Nintendo Switch|switch","PlayStation 4|ps4","Xbox One","Nintendo Wii|wii","Xbox 360","Xbox Series X|series x|xbox series x and s|xbox series","Xbox Series S|series s","Nintendo Switch 2|switch 2","PlayStation 3|ps3","PlayStation 2|ps2","PlayStation|ps1|psx|playstation 1"],
+   2:["Xbox|original xbox","Game Boy|gameboy","Nintendo DS|ds","Nintendo 3DS|3ds","Wii U","Nintendo 64|n64","GameCube|nintendo gamecube","Steam Deck","PSP|playstation portable","Game Boy Advance|gba|gameboy advance","NES|nintendo entertainment system|famicom","SNES|super nintendo|super nes|super famicom","Game Boy Color|gameboy color|gbc","PS Vita|vita|playstation vita","Switch Lite|nintendo switch lite","Switch OLED|nintendo switch oled","PlayStation 5 Pro|ps5 pro","PlayStation Portal|ps portal","Atari 2600|atari vcs","Sega Genesis|mega drive|sega mega drive|genesis","Dreamcast|sega dreamcast","Nintendo 2DS|2ds"],
+   3:["DSi|nintendo dsi","Game Boy Advance SP|gba sp","ROG Ally|asus rog ally","Meta Quest|oculus quest|quest","Game Boy Pocket","Sega Saturn|saturn","Master System|sega master system","Game Gear|sega game gear","Virtual Boy","Atari Jaguar|jaguar","Neo Geo|neogeo","Ouya","Google Stadia|stadia","Nvidia Shield|shield","Legion Go|lenovo legion go","PlayStation Classic","NES Classic|nes mini","SNES Classic|snes mini","New Nintendo 3DS|new 3ds","PlayStation 4 Pro|ps4 pro","Xbox One X","Xbox One S","Atari 7800","Atari 5200","TurboGrafx-16|pc engine|turbografx","Magnavox Odyssey|odyssey"],
+   4:["Playdate","Evercade","MSI Claw","Xbox Ally|rog xbox ally","ColecoVision","Intellivision","3DO","Atari Lynx|lynx","N-Gage|nokia ngage","WonderSwan","Neo Geo Pocket|neo geo pocket color","Philips CD-i|cdi","Amiga CD32|cd32","PC-FX","Vectrex","Fairchild Channel F|channel f","Sega CD|mega cd","32X|sega 32x","Sega Nomad|nomad","Sega Pico|pico","Game.com","Gizmondo","GP32"],
+   5:["Zeebo","Apple Pippin|pippin","Amstrad GX4000|gx4000","SG-1000","Pong|home pong","Atari VCS 2021|new atari vcs","Amico","Pokemon Mini","Game and Watch","SuperGrafx","LaserActive","Tapwave Zodiac|zodiac","Watara Supervision|supervision","Microvision","Arcadia 2001","Bally Astrocade|astrocade","Leapster","V.Smile|vsmile","Analogue Pocket","Anbernic","Retroid Pocket"]
+  },
+  ask:{"nintendo":"Which Nintendo console?","sega":"Which Sega console?","atari":"Which Atari console?"},
+  no:{"pc":"A PC is not a console"}},
+
+{ id:"open-nintendo-series", d:"play", open:true,
+  q:"Name a Nintendo game or series",
+  rule:"Family games and series owned or co-owned by Nintendo, including Pokemon", src:"Wikipedia: List of Nintendo franchises", asOf:"2026-12",
+  count:92,
+  a:{
+   1:["Super Mario|mario|super mario bros","Pokemon","The Legend of Zelda|zelda|legend of zelda","Mario Kart","Animal Crossing","Super Smash Bros|smash|smash bros|super smash brothers","Kirby","Donkey Kong|donkey kong country","Splatoon","Metroid","Mario Party"],
+   2:["Luigi's Mansion|luigis mansion","Yoshi|yoshis island","Pikmin","Fire Emblem","Wii Sports|switch sports|nintendo switch sports","Star Fox|starfox","F-Zero|fzero","Paper Mario","Xenoblade Chronicles|xenoblade","WarioWare","Wario Land|wario","Kid Icarus","Mario Tennis","Mario Golf","Mario Strikers","Wii Fit","Nintendogs","Tomodachi Life|tomodachi","Ring Fit Adventure|ring fit"],
+   3:["Mario and Luigi","Earthbound|mother","Big Brain Academy","Brain Age|brain training","Punch-Out|punch out","Wii Party","Wii Play","Rhythm Heaven|rhythm paradise","Arms","Ice Climber","Duck Hunt","Excitebike","Pilotwings","Wave Race","1080 Snowboarding|1080","Mario vs Donkey Kong","Captain Toad","Golden Sun","Advance Wars","Nintendo Labo|labo","Style Savvy|new style boutique","Miitopia","Art Academy"],
+   4:["Chibi-Robo|chibi robo","Hotel Dusk","Game and Watch","Famicom Detective Club","1-2-Switch|12 switch","Clubhouse Games|51 worldwide games","Dr. Mario|doctor mario","Mario Maker|super mario maker","Princess Peach","Hyrule Warriors","Custom Robo","The Wonderful 101","Another Code|trace memory","Battalion Wars","Balloon Fight","Clu Clu Land","Urban Champion","Gyromite","Wrecking Crew","StarTropics","Kuru Kuru Kururin|kururin"],
+   5:["Drill Dozer","Picross","Mach Rider","Devil World","Cruisn","Box Boy","Pushmo|pullblox","Dillon's Rolling Western","Steel Diver","Fossil Fighters","The Legendary Starfy|starfy","Elite Beat Agents|ouendan","Endless Ocean","Sushi Striker","Snipperclips","Jam with the Band","Mario Baseball|mario superstar baseball","Mario Hoops"]
+  },
+  ask:{},
+  no:{"sonic":"Sonic belongs to Sega","minecraft":"Minecraft is not a Nintendo series"}},
+
+{ id:"open-mario-kart", d:"play", open:true,
+  q:"Name a racer in Mario Kart 8 Deluxe",
+  rule:"Every selectable character including Booster Course Pass racers", src:"Super Mario Wiki: Mario Kart 8 Deluxe", asOf:"2026-12",
+  count:49,
+  a:{
+   1:["Mario","Luigi","Peach|princess peach","Yoshi","Bowser","Toad","Donkey Kong|dk"],
+   2:["Daisy|princess daisy","Rosalina","Wario","Waluigi","Shy Guy","Koopa Troopa|koopa","Toadette","King Boo","Dry Bones","Link","Baby Mario","Bowser Jr.|bowser junior"],
+   3:["Baby Luigi","Baby Peach","Metal Mario","Tanooki Mario","Cat Peach","Lakitu","Dry Bowser","Inkling|inkling girl|inkling boy","Isabelle","Villager","Mii","Diddy Kong","Birdo"],
+   4:["Baby Daisy","Baby Rosalina","Pink Gold Peach","Gold Mario|golden mario","Petey Piranha","Wiggler","Kamek","Funky Kong","Pauline","Larry"],
+   5:["Peachette","Lemmy","Wendy","Ludwig","Iggy","Roy","Morton"]
+  },
+  ask:{"baby":"Which baby?","koopaling":"Which Koopaling?"},
+  no:{}},
+
+{ id:"open-mario-powerup", d:"play", open:true,
+  q:"Name a power-up from a Mario game",
+  rule:"Items, suits and caps that give Mario or friends a new ability or extra life", src:"Super Mario Wiki: Power-up", asOf:"2026-12",
+  count:44,
+  a:{
+   1:["Super Mushroom|mushroom|red mushroom","Fire Flower|fire","Super Star|star|starman|invincibility star","1-Up Mushroom|1up|one up|green mushroom|1 up","Ice Flower","Mega Mushroom|giant mushroom"],
+   2:["Super Leaf|leaf|raccoon suit|raccoon leaf","Tanooki Suit|tanooki","Cape Feather|cape|feather","Mini Mushroom","Super Bell|cat suit|bell|cat bell","Penguin Suit|penguin","Propeller Mushroom|propeller suit|propeller","Double Cherry|cherry"],
+   3:["Frog Suit|frog","Hammer Suit|hammer bros suit","Bee Mushroom|bee suit|bee","Boo Mushroom|boo suit","Cloud Flower|cloud suit","Metal Cap|metal mario","Wing Cap|flying cap","Elephant Fruit|elephant|elephant apple","Super Acorn|acorn|flying squirrel suit|squirrel suit","Blue Shell|blue shell suit|shell suit"],
+   4:["Rock Mushroom|rock suit","Spring Mushroom|spring suit","Boomerang Flower|boomerang suit|boomerang","Vanish Cap|invisible cap","Bubble Flower|bubble","Drill Mushroom|drill","Wonder Flower","Rainbow Star","Super Hammer|hammer","Gold Flower|golden flower"],
+   5:["Superball Flower|superball","Carrot|bunny ears","P-Wing","Kuribo's Shoe|goomba shoe|kuribo shoe|goombas shoe","Super Crown|crown","Lucky Bell","Red Star","Mystery Mushroom|costume mushroom","Power Balloon|p balloon|balloon","F.L.U.D.D.|fludd"]
+  },
+  ask:{"flower":"Which flower?","suit":"Which suit?","cap":"Which cap?","shell":"Which shell?"},
+  no:{"poison mushroom":"A Poison Mushroom hurts you","coin":"A coin is not a power-up"}}
 ]);

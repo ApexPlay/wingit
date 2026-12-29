@@ -1329,5 +1329,285 @@ window.BANK=(window.BANK||[]).concat([
   5:["Pluviose","Ventose"]
  },
  ask:{},
- no:{}}
+ no:{}},
+
+{ id:"open-ruled-by-britain", d:"past", open:true,
+  q:"Name a country once ruled by Britain",
+  rule:"Any part of it was ever ruled or held by England or Britain", src:"Wikipedia: List of countries that have gained independence from the United Kingdom", asOf:"2026-12",
+  count:94,
+  a:{
+   1:["India","Australia","United States|usa|us|america|united states of america","Canada","New Zealand","South Africa","Ireland","Pakistan","Jamaica","Egypt","Kenya","Nigeria","Bangladesh","Sri Lanka|ceylon"],
+   2:["Ghana","Singapore","Malaysia","Zimbabwe|rhodesia","Uganda","Israel","Iraq","Myanmar|burma","Barbados","Sudan","Fiji","Tanzania","Cyprus","Malta","China","Bahamas|the bahamas","Trinidad and Tobago|trinidad|tobago","Guyana","Jordan","Zambia","Cameroon","Somalia","United Arab Emirates|uae|emirates","Kuwait"],
+   3:["Qatar","Yemen|aden","Palestine|state of palestine|west bank|gaza","Botswana","Malawi","Sierra Leone","Mauritius","Gambia|the gambia","Afghanistan","Belize","Antigua and Barbuda|antigua|barbuda","Grenada","Saint Lucia|st lucia","Papua New Guinea|png","Brunei|brunei darussalam","Maldives|the maldives","Bahrain","Oman","Lesotho","Eswatini|swaziland","Seychelles|the seychelles","Namibia","Samoa|western samoa"],
+   4:["France","Spain","Germany","Greece","Dominica","Saint Kitts and Nevis|st kitts and nevis|saint kitts|st kitts|nevis|st christopher and nevis","Saint Vincent and the Grenadines|st vincent and the grenadines|saint vincent|st vincent|grenadines","South Sudan","Solomon Islands|solomons|the solomons","Vanuatu|new hebrides","Tonga","Kiribati|gilbert islands","Tuvalu|ellice islands","Nauru","Bhutan","Eritrea","Libya","Honduras","Nicaragua"],
+   5:["Cuba","Philippines|phillipines|philipines","Indonesia","Suriname","Ethiopia","Iceland","Morocco","Senegal","Madagascar","Haiti","Argentina","Uruguay","Syria","Lebanon"]
+  },
+  ask:{},
+  no:{"nepal":"Never ruled by Britain","thailand":"Never ruled by Britain"}},
+
+{ id:"open-french-colony", d:"past", open:true,
+  q:"Name a country that France once ruled",
+  rule:"Any part of it, outside Europe, was a French colony, protectorate, mandate or under French control", src:"Wikipedia: French colonial empire", asOf:"2026-12",
+  count:42,
+  a:{
+   1:["Algeria","Vietnam|viet nam","Canada","Haiti","Morocco","Senegal"],
+   2:["Madagascar","Tunisia","Cambodia","United States|usa|us|america|united states of america","Mali","Ivory Coast|cote divoire","Cameroon","Laos","Lebanon","Syria","Niger"],
+   3:["Chad","Guinea","Burkina Faso","Benin","Togo","Mauritania","Gabon","Republic of the Congo|republic of congo|congo brazzaville|congo republic","Central African Republic|car","India"],
+   4:["Djibouti","Mauritius","Seychelles|the seychelles","Comoros|the comoros","Vanuatu|new hebrides","Saint Lucia|st lucia","Grenada","Dominica","Saint Vincent and the Grenadines|st vincent and the grenadines|saint vincent|st vincent|grenadines"],
+   5:["Saint Kitts and Nevis|st kitts and nevis|saint kitts|st kitts|nevis|st christopher and nevis","Trinidad and Tobago|trinidad|tobago","Brazil","Egypt","Mexico","Libya"]
+  },
+  ask:{"congo":"Which Congo? DR Congo or the Republic of the Congo"},
+  no:{"belgium":"That is in Europe or was a Belgian colony","dr congo":"That is in Europe or was a Belgian colony","democratic republic of the congo":"That is in Europe or was a Belgian colony"}},
+
+{ id:"open-spain-portugal", d:"past", open:true,
+  q:"Name a country once ruled by Spain or Portugal",
+  rule:"Any part of it, outside Europe, was held by Spain or Portugal", src:"Wikipedia: Spanish Empire; Portuguese Empire", asOf:"2026-12",
+  count:63,
+  a:{
+   1:["Mexico","Brazil","Argentina","Peru","Colombia","Cuba","Chile","Philippines|phillipines|philipines","Venezuela"],
+   2:["Angola","Mozambique","Ecuador","Bolivia","Guatemala","United States|usa|us|america|united states of america","Panama","Costa Rica","Honduras","Uruguay","Paraguay","Dominican Republic|dominican rep","Nicaragua","El Salvador","India","Cape Verde|cabo verde"],
+   3:["Jamaica","East Timor|timor leste|timor","China","Equatorial Guinea","Guinea-Bissau|guinea bissau","Sao Tome and Principe|sao tome|sao tome e principe","Morocco","Western Sahara|sahrawi republic","Haiti","Trinidad and Tobago|trinidad|tobago","Malaysia","Indonesia","Sri Lanka|ceylon","Belize","Kenya","Tanzania"],
+   4:["Ghana","Oman","Algeria","Tunisia","Libya","Benin","Bahamas|the bahamas","Taiwan|formosa","Iran|persia","Bahrain","Mauritania","United Arab Emirates|uae|emirates","Palau"],
+   5:["Micronesia|federated states of micronesia","Marshall Islands|marshalls","Canada","Bangladesh","Myanmar|burma","Yemen|aden","Somalia","Qatar","Puerto Rico"]
+  },
+  ask:{},
+  no:{"netherlands":"Only rule outside Europe counts","belgium":"Only rule outside Europe counts","italy":"Only rule outside Europe counts"}},
+
+{ id:"open-new-since-1945", d:"past", open:true,
+  q:"Name a country that became independent after World War II",
+  rule:"Became independent, or was newly formed or restored as a state, from 1945 onwards", src:"Wikipedia: List of sovereign states by date of formation", asOf:"2026-12",
+  count:132,
+  a:{
+   1:["India","Pakistan","Israel","Bangladesh","Jamaica","Kenya","Nigeria","South Sudan","Ukraine","Ghana","Singapore","Algeria","Vietnam|viet nam","Croatia","South Korea|republic of korea","North Korea|dprk","Indonesia","Philippines|phillipines|philipines","Zimbabwe|rhodesia","Sri Lanka|ceylon"],
+   2:["Malaysia","Jordan","Morocco","Sudan","Uganda","Tanzania","Zambia","Angola","Mozambique","Serbia","Kosovo","East Timor|timor leste|timor","Slovakia","Czech Republic|czechia","Slovenia","Lithuania","Latvia","Estonia","Kazakhstan","Georgia","Belarus|byelorussia","Germany","Russia|russian federation|soviet union","Myanmar|burma","Barbados","Cyprus","Malta","Libya","Tunisia","Somalia","Senegal","Mali","Cameroon"],
+   3:["DR Congo|democratic republic of the congo|democratic republic of congo|drc|dr of congo|zaire|congo kinshasa","Namibia","Botswana","Ivory Coast|cote divoire","Madagascar","Cambodia","Laos","Qatar","United Arab Emirates|uae|emirates","Kuwait","Fiji","Bahamas|the bahamas","Trinidad and Tobago|trinidad|tobago","Bosnia and Herzegovina|bosnia|bosnia herzegovina|herzegovina","Montenegro","North Macedonia|macedonia","Armenia","Azerbaijan","Uzbekistan","Syria","Lebanon","Palestine|state of palestine|west bank|gaza","Eritrea","Rwanda","Niger","Chad","Gambia|the gambia","Sierra Leone","Malawi","Guyana","Belize","Austria","Bahrain"],
+   4:["Maldives|the maldives","Mauritius","Seychelles|the seychelles","Guinea","Benin","Togo","Burkina Faso","Gabon","Republic of the Congo|republic of congo|congo brazzaville|congo republic","Central African Republic|car","Mauritania","Burundi","Lesotho","Eswatini|swaziland","Yemen|aden","Moldova|moldavia","Turkmenistan","Tajikistan","Kyrgyzstan|kyrgyz republic|kirghizia","Mongolia","Papua New Guinea|png","Samoa|western samoa","Saint Lucia|st lucia","Grenada","Brunei|brunei darussalam","Cape Verde|cabo verde"],
+   5:["Guinea-Bissau|guinea bissau","Equatorial Guinea","Sao Tome and Principe|sao tome|sao tome e principe","Comoros|the comoros","Djibouti","Suriname","Antigua and Barbuda|antigua|barbuda","Dominica","Saint Kitts and Nevis|st kitts and nevis|saint kitts|st kitts|nevis|st christopher and nevis","Saint Vincent and the Grenadines|st vincent and the grenadines|saint vincent|st vincent|grenadines","Solomon Islands|solomons|the solomons","Vanuatu|new hebrides","Tonga","Kiribati|gilbert islands","Tuvalu|ellice islands","Nauru","Marshall Islands|marshalls","Micronesia|federated states of micronesia","Palau","Taiwan|formosa"]
+  },
+  ask:{"congo":"Which Congo? DR Congo or the Republic of the Congo","korea":"Which Korea? North or South"},
+  no:{"egypt":"It was already independent before 1945","south africa":"It was already independent before 1945","iraq":"It was already independent before 1945","ireland":"It was already independent before 1945","iceland":"It was already independent before 1945","saudi arabia":"It was already independent before 1945","oman":"It was already independent before 1945"}},
+
+{ id:"open-africa-ruled", d:"past", open:true,
+  q:"Name an African country once ruled by Europeans",
+  rule:"African countries where all or part was under European rule", src:"Wikipedia: Colonisation of Africa", asOf:"2026-12",
+  count:54,
+  a:{
+   1:["South Africa","Egypt","Kenya","Nigeria","Algeria","Morocco","Ghana","Libya"],
+   2:["Zimbabwe|rhodesia","DR Congo|democratic republic of the congo|democratic republic of congo|drc|dr of congo|zaire|congo kinshasa","Sudan","Tanzania","Uganda","Tunisia","Madagascar","Angola","Mozambique","Senegal","Namibia","Somalia","Zambia","Cameroon"],
+   3:["Ethiopia","Mali","Ivory Coast|cote divoire","Botswana","Rwanda","Sierra Leone","Gambia|the gambia","Niger","Chad","South Sudan","Malawi","Guinea","Republic of the Congo|republic of congo|congo brazzaville|congo republic"],
+   4:["Eritrea","Benin","Togo","Gabon","Burkina Faso","Burundi","Mauritania","Lesotho","Eswatini|swaziland","Mauritius","Cape Verde|cabo verde"],
+   5:["Seychelles|the seychelles","Central African Republic|car","Djibouti","Equatorial Guinea","Guinea-Bissau|guinea bissau","Comoros|the comoros","Sao Tome and Principe|sao tome|sao tome e principe","Western Sahara|sahrawi republic"]
+  },
+  ask:{"congo":"Which Congo? DR Congo or the Republic of the Congo"},
+  no:{"liberia":"Liberia was never a European colony"}},
+
+{ id:"open-roman-lands", d:"past", open:true,
+  q:"Name a modern country that was part of the Roman Empire",
+  rule:"Any part of its present land was ruled or held by ancient Rome", src:"Wikipedia: Roman Empire", asOf:"2026-12",
+  count:52,
+  a:{
+   1:["Italy","Greece","France","Spain","Egypt","United Kingdom|uk|britain|great britain|england|scotland|wales","Turkey|turkiye","Israel"],
+   2:["Germany","Portugal","Libya","Tunisia","Switzerland","Austria","Romania","Algeria","Morocco","Syria","Belgium","Croatia","Bulgaria"],
+   3:["Netherlands|holland","Lebanon","Jordan","Iraq","Cyprus","Malta","Albania","Serbia","Hungary","Palestine|state of palestine|west bank|gaza","Vatican City|vatican|holy see","Luxembourg","Slovenia"],
+   4:["Bosnia and Herzegovina|bosnia|bosnia herzegovina|herzegovina","North Macedonia|macedonia","Montenegro","Armenia","Saudi Arabia","San Marino","Monaco","Andorra","Kosovo","Georgia"],
+   5:["Azerbaijan","Sudan","Liechtenstein|lichtenstein","Slovakia","Moldova|moldavia","Ukraine","Iran|persia","Kuwait"]
+  },
+  ask:{},
+  no:{"ireland":"Rome never ruled there","sweden":"Rome never ruled there","norway":"Rome never ruled there"}},
+
+{ id:"open-americas-colony", d:"past", open:true,
+  q:"Name a country in the Americas that Europeans once ruled",
+  rule:"Countries of North, Central and South America and the Caribbean, plus Puerto Rico", src:"Wikipedia: European colonization of the Americas", asOf:"2026-12",
+  count:36,
+  a:{
+   1:["United States|usa|us|america|united states of america","Canada","Mexico","Brazil","Jamaica"],
+   2:["Argentina","Cuba","Peru","Colombia","Chile","Venezuela","Haiti","Bahamas|the bahamas","Barbados"],
+   3:["Ecuador","Dominican Republic|dominican rep","Bolivia","Panama","Guatemala","Costa Rica","Uruguay","Paraguay","Honduras"],
+   4:["Puerto Rico","Trinidad and Tobago|trinidad|tobago","Nicaragua","El Salvador","Guyana","Belize","Saint Lucia|st lucia","Grenada"],
+   5:["Suriname","Antigua and Barbuda|antigua|barbuda","Dominica","Saint Kitts and Nevis|st kitts and nevis|saint kitts|st kitts|nevis|st christopher and nevis","Saint Vincent and the Grenadines|st vincent and the grenadines|saint vincent|st vincent|grenadines"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-egypt-god", d:"past", open:true,
+  q:"Name an ancient Egyptian god or goddess",
+  rule:"Any deity or sacred creature worshipped in ancient Egyptian religion", src:"Wikipedia: List of Egyptian deities", asOf:"2026-12",
+  count:113,
+  a:{
+   1:["Ra|re","Anubis","Osiris","Isis","Horus","Set|seth","Bastet|bast","Thoth","Amun|amon|amen|amun ra|amun re|amen ra","Hathor","Sobek","Sekhmet","Ptah","Aten|aton","Nut","Ammit|ammut|ammet","Geb|seb"],
+   2:["Maat","Khonsu|khons|chons","Nephthys","Apep|apophis","Atum|atem","Shu","Tefnut","Khepri|khepera","Khnum","Bes","Taweret|tawaret|taurt|tauret","Mut","Neith","Wadjet|uadjet|wadjit","Serqet|selket|serket","Hapi|hapy","Imhotep","Montu|monthu|mentu","Min","Seshat","Nekhbet","Heka","Nefertem|nefertum","Sokar|seker","Wepwawet|upuaut","Heket|heqet","Medjed","Apis|apis bull"],
+   3:["Serapis","Nun|nu","Meskhenet","Renenutet|renenet","Anhur|onuris","Satet|satis","Anuket|anukis","Anput","Kebechet|qebhet|kebehwet","Mafdet","Babi|baba","Shezmu|shesmu","Menhit","Pakhet|pachet","Tatenen","Naunet","Kek|kuk","Kauket","Heh|huh","Hauhet","Amaunet|amunet","Anat","Astarte","Qetesh|qadesh","Reshep|resheph","Dedun|dedwen","Imsety|imset","Duamutef"],
+   4:["Qebehsenuef","Hu","Sia","Aker","Ash","Andjety|anedjti","Banebdjedet|banebdjed","Hatmehit","Iah|yah","Khentiamentiu","Nehebkau","Raettawy|raet","Renpet","Shai","Sopdet|sothis","Sopdu|soped","Tayet|tait","Unut|wenet","Wosret|wosyet","Mnevis","Buchis","Iusaaset|iusaas","Nebethetepet"],
+   5:["Tenenet|tjenenyet","Iunit|junit","Hesat","Bat","Mehit","Mehen","Meretseger","Nemty|anti","Kherty","Ha","Heryshaf|harsaphes","Amheh|am heh","Sebiumeker","Apedemak","Mandulis","Weneg","Sah"]
+  },
+  ask:{},
+  no:{"cleopatra":"Cleopatra was a ruler, not a god","tutankhamun":"Tutankhamun was a pharaoh, not a god","zeus":"Zeus is Greek"}},
+
+{ id:"open-first-lady", d:"past", open:true,
+  q:"Name a US first lady or wife of a president",
+  rule:"Any wife of a US president, or a woman who served as White House hostess", src:"Wikipedia: First Lady of the United States", asOf:"2026-12",
+  count:62,
+  a:{
+   1:["Michelle Obama|michelle","Melania Trump|melania","Jill Biden|jill","Hillary Clinton|hillary|hilary clinton|hillary rodham clinton","Jackie Kennedy|jackie|jacqueline kennedy|jackie onassis|jackie o","Eleanor Roosevelt|eleanor","Martha Washington","Mary Todd Lincoln|mary todd|mary lincoln","Laura Bush|laura"],
+   2:["Abigail Adams|abigail","Barbara Bush|barbara","Nancy Reagan|nancy","Dolley Madison|dolly madison|dolley|dolly","Betty Ford|betty","Rosalynn Carter|rosalynn|rosalyn carter","Lady Bird Johnson|lady bird|claudia johnson","Pat Nixon|patricia nixon","Ivana Trump|ivana","Bess Truman|bess","Mamie Eisenhower|mamie","Edith Wilson|edith bolling wilson","Marla Maples|marla","Martha Jefferson","Julia Grant","Louisa Adams|louisa"],
+   3:["Elizabeth Monroe","Grace Coolidge","Lou Hoover|lou henry hoover","Florence Harding","Frances Cleveland","Helen Taft|nellie taft","Edith Roosevelt","Ida McKinley","Sarah Polk","Jane Wyman","Rachel Jackson","Julia Tyler","Anna Harrison","Letitia Tyler","Margaret Taylor|peggy taylor"],
+   4:["Abigail Fillmore","Jane Pierce","Eliza Johnson","Lucy Hayes|lucy webb hayes","Lucretia Garfield","Caroline Harrison","Ellen Wilson","Harriet Lane","Hannah Van Buren","Ellen Arthur|nell arthur","Mary Harrison|mary dimmick|mary dimmick harrison","Alice Lee Roosevelt|alice roosevelt|alice lee","Caroline Fillmore|caroline mcintosh fillmore"],
+   5:["Neilia Biden|neilia hunter biden","Martha Randolph|patsy jefferson|martha jefferson randolph","Angelica Van Buren","Emily Donelson","Sarah Yorke Jackson","Rose Cleveland","Mary McElroy|mary arthur mcelroy","Priscilla Tyler|priscilla cooper tyler","Jane Irwin Harrison|jane harrison"]
+  },
+  ask:{"edith":"Which Edith? Wilson or Roosevelt"},
+  no:{}},
+
+{ id:"open-pres-first-name", d:"past", open:true,
+  q:"Name a first name of a US president or vice president",
+  rule:"First names or everyday names, including birth first names such as Hiram (Grant)", src:"Wikipedia: Lists of US presidents and vice presidents", asOf:"2026-12",
+  count:54,
+  a:{
+   1:["George","John","Joe|joseph","Donald","Barack","Abraham|abe","Bill|william|will","Thomas|tom"],
+   2:["James|jimmy|jim","Ronald|ron","Richard","Andrew|andy","Franklin","Kamala","Theodore|teddy","Harry","Benjamin|ben","Mike|michael","Woodrow","Al|albert","Gerald|jerry","Dwight"],
+   3:["Lyndon","Martin","Herbert","JD|j d","Ulysses","Calvin|cal","Grover","Warren","Henry","Zachary","Chester","Millard","Rutherford"],
+   4:["Dan|daniel","Aaron","Charles|charlie","Walter|fritz","Nelson","Hubert","Spiro","Elbridge","Hannibal","Schuyler","Adlai"],
+   5:["Levi","Garret","Alben","Hiram","David","Stephen","Leslie","Danforth"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-monarch-1066", d:"past", open:true,
+  q:"Name an English or British king or queen since 1066",
+  rule:"Say which one, such as Henry VIII; Matilda, Jane and Philip count", src:"royal.uk: Kings and Queens", asOf:"2026-12",
+  count:45,
+  a:{
+   1:["Henry VIII|Henry 8|Henry the eighth","Elizabeth II|Elizabeth 2|Elizabeth the second|queen elizabeth ii","Queen Victoria|victoria","Elizabeth I|Elizabeth 1|Elizabeth the first","Charles III|Charles 3|Charles the third|king charles|king charles iii","William the Conqueror|william i|william 1|william the first","George VI|George 6|George the sixth"],
+   2:["Richard the Lionheart|richard i|richard 1|richard the first|richard lionheart","Charles I|Charles 1|Charles the first","Henry VII|Henry 7|Henry the seventh","King John|john|john i","Charles II|Charles 2|Charles the second","James I|James 1|James the first|james vi|james 6|james vi and i","Mary I|mary 1|mary the first|mary tudor","Richard III|Richard 3|Richard the third","George III|George 3|George the third","Edward VI|Edward 6|Edward the sixth","Queen Anne|anne"],
+   3:["Henry V|Henry 5|Henry the fifth","George V|George 5|George the fifth","Edward VIII|Edward 8|Edward the eighth","George I|George 1|George the first","Edward I|Edward 1|Edward the first|edward longshanks","Edward VII|Edward 7|Edward the seventh","Henry II|Henry 2|Henry the second","King Stephen|stephen","Edward III|Edward 3|Edward the third","George II|George 2|George the second","George IV|George 4|George the fourth"],
+   4:["James II|James 2|James the second|james vii|james 7","Lady Jane Grey|jane|queen jane|jane grey","William III|William 3|William the third|william of orange","Henry VI|Henry 6|Henry the sixth","Henry I|Henry 1|Henry the first","Edward II|Edward 2|Edward the second","Richard II|Richard 2|Richard the second","William II|William 2|William the second|william rufus","William IV|William 4|William the fourth"],
+   5:["Mary II|Mary 2|Mary the second","Henry III|Henry 3|Henry the third","Henry IV|Henry 4|Henry the fourth","Edward IV|Edward 4|Edward the fourth","Edward V|Edward 5|Edward the fifth","Empress Matilda|matilda|maud|empress maud","Philip of Spain|philip|philip ii|king philip|philip ii of spain"]
+  },
+  ask:{"henry":"Which Henry? Add the number","edward":"Which Edward? Add the number","george":"Which George? Add the number","william":"Which William? Add the number","richard":"Which Richard? Add the number","james":"Which James? Add the number","charles":"Which Charles? Add the number","elizabeth":"Which Elizabeth? Add the number","mary":"Which Mary? Add the number"},
+  no:{"mary queen of scots":"She ruled Scotland, not England","oliver cromwell":"Cromwell was Lord Protector, not a king","cromwell":"Cromwell was Lord Protector, not a king","alfred the great":"Alfred ruled before 1066"}},
+
+{ id:"open-later-state", d:"past", open:true,
+  q:"Name a US state that was not one of the original 13",
+  rule:"States that joined after the first thirteen", src:"Wikipedia: List of US states by date of admission to the Union", asOf:"2026-12",
+  count:37,
+  a:{
+   1:["Texas","California","Florida","Hawaii","Alaska","Ohio"],
+   2:["Washington","Arizona","Nevada","Colorado","Michigan","Illinois","Tennessee","Alabama","Kentucky"],
+   3:["Louisiana","Oregon","Utah","Mississippi","Indiana","Minnesota","Kansas","Missouri","Wisconsin"],
+   4:["New Mexico","Oklahoma","Montana","Maine","Iowa","Arkansas","Idaho"],
+   5:["Vermont","Nebraska","Wyoming","North Dakota","South Dakota","West Virginia"]
+  },
+  ask:{},
+  no:{"new york":"That was one of the original 13","virginia":"That was one of the original 13","georgia":"That was one of the original 13","massachusetts":"That was one of the original 13","pennsylvania":"That was one of the original 13","delaware":"That was one of the original 13","new jersey":"That was one of the original 13","connecticut":"That was one of the original 13","maryland":"That was one of the original 13","south carolina":"That was one of the original 13","north carolina":"That was one of the original 13","new hampshire":"That was one of the original 13","rhode island":"That was one of the original 13"}},
+
+{ id:"open-olympic-year", d:"past", open:true,
+  q:"Name a year the Olympic Games were held",
+  rule:"Any Summer or Winter Games from 1896 to 2026, including 1906; 2021 counts for Tokyo 2020", src:"Wikipedia: List of Olympic Games host cities", asOf:"2026-12",
+  count:40,
+  a:{
+   1:["2024","2012","2000","1996","2004","2008"],
+   2:["2016","2020|2021","1936","1948","1992","1980","1984","1988","1896","1964"],
+   3:["1972","1976","1968","1960","1952","1956","1932","1928","1924","1920"],
+   4:["1912","1900","1908","1904","2022","2018","2014","2010"],
+   5:["2006","2002","1998","1994","2026","1906"]
+  },
+  ask:{},
+  no:{"1916":"Those Games were cancelled","1940":"Those Games were cancelled","1944":"Those Games were cancelled"}},
+
+{ id:"open-monarchy-now", d:"past", open:true,
+  q:"Name a country that has a king, queen or other monarch today",
+  rule:"Countries with a monarch as head of state, as of now", src:"Wikipedia: List of current monarchs of sovereign states", asOf:"2026-12",
+  count:43,
+  a:{
+   1:["United Kingdom|uk|britain|great britain|england|scotland|wales","Spain","Japan","Saudi Arabia","Australia","Canada"],
+   2:["Netherlands|holland","Sweden","Denmark","Norway","Belgium","Thailand|siam","New Zealand","Morocco","Jordan","Monaco","Qatar"],
+   3:["Jamaica","Vatican City|vatican|holy see","Luxembourg","Kuwait","United Arab Emirates|uae|emirates","Oman","Bahrain","Brunei|brunei darussalam","Cambodia","Malaysia","Liechtenstein|lichtenstein"],
+   4:["Bhutan","Tonga","Bahamas|the bahamas","Eswatini|swaziland","Lesotho","Papua New Guinea|png","Andorra","Belize","Grenada"],
+   5:["Saint Lucia|st lucia","Antigua and Barbuda|antigua|barbuda","Solomon Islands|solomons|the solomons","Tuvalu|ellice islands","Saint Kitts and Nevis|st kitts and nevis|saint kitts|st kitts|nevis|st christopher and nevis","Saint Vincent and the Grenadines|st vincent and the grenadines|saint vincent|st vincent|grenadines"]
+  },
+  ask:{},
+  no:{"france":"No monarch there today","germany":"No monarch there today","italy":"No monarch there today","greece":"No monarch there today","nepal":"No monarch there today","barbados":"No monarch there today","russia":"No monarch there today","china":"No monarch there today"}},
+
+{ id:"open-election-year", d:"past", open:true,
+  q:"Name a year with a US presidential election",
+  rule:"Any year a presidential election was held, from 1788 to 2024", src:"Wikipedia: List of US presidential elections", asOf:"2026-12",
+  count:60,
+  a:{
+   1:["2024","2020","2016","2008","2012","2000","2004","1860","1960"],
+   2:["1996","1992","1980","1932","1864","1984","1788|1789","1964","1968","1940","1944","1976","1948","1972","1952"],
+   3:["1988","1912","1928","1936","1916","1800","1876","1956","1920","1792","1828","1868","1896","1796","1804"],
+   4:["1924","1900","1908","1812","1872","1904","1832","1840","1856","1808","1824","1848"],
+   5:["1880","1884","1892","1888","1816","1820","1836","1844","1852"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-commonwealth", d:"past", open:true,
+  q:"Name a country in the Commonwealth today",
+  rule:"The members of the Commonwealth of Nations, as of now", src:"thecommonwealth.org: Member countries", asOf:"2026-12",
+  count:56,
+  a:{
+   1:["Australia","Canada","India","United Kingdom|uk|britain|great britain|england|scotland|wales","New Zealand","South Africa","Jamaica","Nigeria"],
+   2:["Pakistan","Kenya","Bangladesh","Sri Lanka|ceylon","Ghana","Singapore","Malaysia","Barbados","Bahamas|the bahamas","Cyprus","Malta","Uganda","Tanzania","Trinidad and Tobago|trinidad|tobago"],
+   3:["Fiji","Zambia","Guyana","Malawi","Botswana","Namibia","Mauritius","Belize","Papua New Guinea|png","Samoa|western samoa","Tonga","Cameroon","Rwanda","Sierra Leone"],
+   4:["Antigua and Barbuda|antigua|barbuda","Grenada","Saint Lucia|st lucia","Dominica","Lesotho","Eswatini|swaziland","Seychelles|the seychelles","Maldives|the maldives","Gambia|the gambia","Mozambique","Saint Kitts and Nevis|st kitts and nevis|saint kitts|st kitts|nevis|st christopher and nevis","Saint Vincent and the Grenadines|st vincent and the grenadines|saint vincent|st vincent|grenadines"],
+   5:["Brunei|brunei darussalam","Vanuatu|new hebrides","Solomon Islands|solomons|the solomons","Kiribati|gilbert islands","Tuvalu|ellice islands","Nauru","Gabon","Togo"]
+  },
+  ask:{},
+  no:{"ireland":"Not a Commonwealth member today","zimbabwe":"Not a Commonwealth member today","united states":"Not a Commonwealth member today","hong kong":"Not a Commonwealth member today"}},
+
+{ id:"open-olympic-host-country", d:"past", open:true,
+  q:"Name a country that has hosted the Olympic Games",
+  rule:"Has held a Summer or Winter Games, by present-day country", src:"Wikipedia: List of Olympic Games host cities", asOf:"2026-12",
+  count:23,
+  a:{
+   1:["United States|usa|us|america|united states of america","France","United Kingdom|uk|britain|great britain|england|scotland|wales"],
+   2:["China","Japan","Brazil","Greece","Australia","Italy"],
+   3:["Germany","Canada","Russia|russian federation|ussr|soviet union","Spain","South Korea|republic of korea|korea","Mexico"],
+   4:["Switzerland","Norway","Sweden","Belgium","Netherlands|holland"],
+   5:["Finland","Austria","Bosnia and Herzegovina|bosnia|bosnia herzegovina|herzegovina|yugoslavia"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-nato", d:"past", open:true,
+  q:"Name a country in NATO today",
+  rule:"The 32 members of NATO, as of now", src:"nato.int: NATO member countries", asOf:"2026-12",
+  count:32,
+  a:{
+   1:["United States|usa|us|america|united states of america","United Kingdom|uk|britain|great britain|england|scotland|wales","France","Germany","Canada"],
+   2:["Italy","Turkey|turkiye","Spain","Poland","Norway","Netherlands|holland","Belgium","Greece"],
+   3:["Denmark","Sweden","Finland","Portugal","Iceland","Romania","Hungary","Czech Republic|czechia"],
+   4:["Estonia","Latvia","Lithuania","Bulgaria","Luxembourg","Croatia"],
+   5:["Slovakia","Slovenia","Albania","Montenegro","North Macedonia|macedonia"]
+  },
+  ask:{},
+  no:{"russia":"Not a NATO member","ukraine":"Not a NATO member","ireland":"Not a NATO member","switzerland":"Not a NATO member","austria":"Not a NATO member"}},
+
+{ id:"open-eu-ever", d:"past", open:true,
+  q:"Name a country that is or was in the European Union",
+  rule:"The 27 members today, plus the United Kingdom", src:"european-union.europa.eu: EU countries", asOf:"2026-12",
+  count:28,
+  a:{
+   1:["France","Germany","Italy","Spain"],
+   2:["United Kingdom|uk|britain|great britain|england|scotland|wales","Ireland","Netherlands|holland","Belgium","Greece","Portugal","Poland"],
+   3:["Sweden","Austria","Denmark","Finland","Czech Republic|czechia","Hungary","Romania"],
+   4:["Bulgaria","Croatia","Luxembourg","Slovakia","Slovenia","Estonia"],
+   5:["Latvia","Lithuania","Malta","Cyprus"]
+  },
+  ask:{},
+  no:{"norway":"It has never been a member","switzerland":"It has never been a member","iceland":"It has never been a member","ukraine":"It has never been a member","turkey":"It has never been a member"}},
+
+{ id:"open-month-day", d:"past", open:true,
+  q:"Name a day of the week or a month of the year",
+  rule:"Any of the 7 days or 12 months of the English calendar", src:"Gregorian calendar", asOf:"2026-12",
+  count:19,
+  a:{
+   1:["Monday","January","Friday","December"],
+   2:["Saturday","Sunday","March","July","June"],
+   3:["May","April","August","October","September"],
+   4:["Tuesday","November","February"],
+   5:["Wednesday","Thursday"]
+  },
+  ask:{},
+  no:{}}
 ]);

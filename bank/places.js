@@ -1520,5 +1520,285 @@ window.BANK=(window.BANK||[]).concat([
        "libya":"Libya does not touch Mali",
        "nigeria":"Nigeria does not touch Mali",
        "ghana":"Ghana does not touch Mali",
-       "morocco":"Morocco does not touch Mali" } }
+       "morocco":"Morocco does not touch Mali" } },
+
+{ id:"open-country-africa", d:"places", open:true,
+  q:"Name a country in Africa",
+  rule:"Sovereign states of Africa; Egypt counts", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:54,
+  a:{
+   1:["Egypt","South Africa","Nigeria","Kenya","Morocco","Madagascar","Sudan","Somalia"],
+   2:["Ghana","Ethiopia","Algeria","Zimbabwe","Uganda","Tanzania","Cameroon","Libya","Tunisia","Mali","Chad","Niger","Angola","Senegal"],
+   3:["Democratic Republic of the Congo|DR Congo|DRC|Congo Kinshasa|Democratic Republic of Congo","Zambia","Mozambique","Rwanda","Ivory Coast|Cote d'Ivoire","Namibia","Mauritius","Seychelles","Liberia","Sierra Leone","Guinea","Gambia","Burkina Faso|Burkina"],
+   4:["Benin","Togo","Gabon","Eritrea","Mauritania","Botswana","Lesotho","Eswatini|Swaziland","Malawi","Burundi","Republic of the Congo|Congo|Congo Brazzaville|Republic of Congo"],
+   5:["South Sudan","Central African Republic|CAR","Djibouti","Cape Verde|Cabo Verde","Guinea-Bissau","Equatorial Guinea","Sao Tome and Principe|Sao Tome","Comoros"]
+  },
+  ask:{},
+  no:{"western sahara":"Western Sahara is a disputed territory","somaliland":"Somaliland is not widely recognised"}},
+
+{ id:"open-country-asia", d:"places", open:true,
+  q:"Name a country in Asia",
+  rule:"Sovereign states with land in Asia, including Russia, Turkey, Egypt and the Caucasus; Taiwan and Palestine count", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:51,
+  a:{
+   1:["China","Japan","India","Egypt","Russia|Russian Federation","Turkey|Turkiye","Pakistan","South Korea"],
+   2:["North Korea","Thailand","Vietnam|Viet Nam","Iran","Iraq","Saudi Arabia","Israel","Philippines","Indonesia","Afghanistan","Malaysia","Singapore"],
+   3:["United Arab Emirates|UAE","Lebanon","Syria","Jordan","Nepal","Sri Lanka","Bangladesh","Cyprus","Taiwan","Qatar","Mongolia","Kuwait","Oman"],
+   4:["Yemen","Cambodia","Myanmar|Burma","Laos","Azerbaijan","Armenia","Georgia","Kazakhstan","Uzbekistan","Bahrain"],
+   5:["Brunei","Bhutan","Maldives","Kyrgyzstan|Kyrgyz Republic","Tajikistan","Turkmenistan","Timor-Leste|East Timor","Palestine|State of Palestine"]
+  },
+  ask:{"korea":"Which Korea? North or South"},
+  no:{"hong kong":"Hong Kong is part of China","macau":"Macau is part of China","tibet":"Tibet is part of China"}},
+
+{ id:"open-country-europe", d:"places", open:true,
+  q:"Name a country in Europe",
+  rule:"Sovereign states with land in Europe, including Russia, Turkey, Cyprus, Kazakhstan and the Caucasus; Kosovo counts", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:51,
+  a:{
+   1:["United Kingdom|UK|Great Britain|Britain","France","Italy","Spain","Germany","Russia|Russian Federation","Ireland|Republic of Ireland","Greece"],
+   2:["Turkey|Turkiye","Portugal","Netherlands|Holland","Sweden","Norway","Switzerland","Denmark","Iceland","Poland","Belgium","Austria","Finland"],
+   3:["Ukraine","Vatican City|Holy See|Vatican","Croatia","Romania","Hungary","Czechia|Czech Republic","Serbia","Bulgaria","Albania","Monaco","Luxembourg","Malta","Cyprus"],
+   4:["Azerbaijan","Armenia","Georgia","Kazakhstan","Belarus","Estonia","Latvia","Lithuania","Slovenia","Slovakia|Slovak Republic"],
+   5:["Bosnia and Herzegovina|Bosnia|Bosnia Herzegovina","North Macedonia|Macedonia","Montenegro","Kosovo","Moldova","Andorra","Liechtenstein","San Marino"]
+  },
+  ask:{},
+  no:{"england":"England is part of the United Kingdom","scotland":"Scotland is part of the United Kingdom","wales":"Wales is part of the United Kingdom"}},
+
+{ id:"open-country-americas", d:"places", open:true,
+  q:"Name a country in North or South America",
+  rule:"The 35 sovereign states of the Americas, including Central America and the Caribbean", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:35,
+  a:{
+   1:["United States|United States of America|USA|US|America","Canada","Brazil","Mexico","Argentina"],
+   2:["Jamaica","Cuba","Chile","Peru","Colombia","Haiti","Venezuela","Bahamas","Panama"],
+   3:["Ecuador","Uruguay","Bolivia","Paraguay","Costa Rica","Guatemala","Dominican Republic|Dom Rep","Trinidad and Tobago|Trinidad|Trinidad Tobago","Barbados"],
+   4:["Honduras","Nicaragua","El Salvador","Belize","Guyana","Suriname","Grenada"],
+   5:["Saint Lucia|St Lucia","Antigua and Barbuda|Antigua|Antigua Barbuda","Dominica","Saint Vincent and the Grenadines|St Vincent and the Grenadines|Saint Vincent|St Vincent","Saint Kitts and Nevis|St Kitts and Nevis|Saint Kitts|St Kitts"]
+  },
+  ask:{},
+  no:{"puerto rico":"Puerto Rico is a US territory","greenland":"Greenland is part of the Kingdom of Denmark","french guiana":"French Guiana is part of France","bermuda":"Bermuda is a British territory"}},
+
+{ id:"open-country-south", d:"places", open:true,
+  q:"Name a country below the Equator",
+  rule:"Has at least some land south of the Equator, islands and overseas territories included", src:"Wikipedia: Southern Hemisphere", asOf:"2026-12",
+  count:53,
+  a:{
+   1:["United States|United States of America|USA|US|America","United Kingdom|UK|Great Britain|Britain","France","Australia","Brazil","Argentina","South Africa","New Zealand"],
+   2:["Kenya","Norway","Chile","Peru","Colombia","Indonesia","Madagascar","Somalia","Ghana","Zimbabwe","Uganda","Tanzania","Ecuador"],
+   3:["Uruguay","Bolivia","Paraguay","Angola","Fiji","Democratic Republic of the Congo|DR Congo|DRC|Congo Kinshasa|Democratic Republic of Congo","Zambia","Mozambique","Rwanda","Namibia","Maldives","Mauritius","Seychelles"],
+   4:["Gabon","Botswana","Lesotho","Eswatini|Swaziland","Malawi","Burundi","Republic of the Congo|Congo|Congo Brazzaville|Republic of Congo","Equatorial Guinea","Sao Tome and Principe|Sao Tome","Comoros","Timor-Leste|East Timor"],
+   5:["Papua New Guinea|PNG","Samoa","Tonga","Solomon Islands","Vanuatu","Kiribati","Tuvalu","Nauru"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-country-island", d:"places", open:true,
+  q:"Name an island country",
+  rule:"Sovereign states lying entirely on islands; Australia counts", src:"Wikipedia: Island country", asOf:"2026-12",
+  count:48,
+  a:{
+   1:["United Kingdom|UK|Great Britain|Britain","Australia","Japan","Ireland|Republic of Ireland","New Zealand","Jamaica","Cuba"],
+   2:["Iceland","Philippines","Indonesia","Madagascar","Singapore","Haiti","Bahamas","Sri Lanka","Malta","Cyprus","Dominican Republic|Dom Rep","Fiji"],
+   3:["Trinidad and Tobago|Trinidad|Trinidad Tobago","Taiwan","Barbados","Bahrain","Brunei","Maldives","Mauritius","Seychelles","Cape Verde|Cabo Verde","Sao Tome and Principe|Sao Tome","Comoros","Grenada"],
+   4:["Saint Lucia|St Lucia","Antigua and Barbuda|Antigua|Antigua Barbuda","Dominica","Saint Vincent and the Grenadines|St Vincent and the Grenadines|Saint Vincent|St Vincent","Saint Kitts and Nevis|St Kitts and Nevis|Saint Kitts|St Kitts","Timor-Leste|East Timor","Papua New Guinea|PNG","Samoa","Tonga","Solomon Islands"],
+   5:["Vanuatu","Kiribati","Tuvalu","Nauru","Palau","Marshall Islands","Micronesia|Federated States of Micronesia"]
+  },
+  ask:{},
+  no:{"england":"England is part of the United Kingdom","scotland":"Scotland is part of the United Kingdom","wales":"Wales is part of the United Kingdom"}},
+
+{ id:"open-country-nocoast", d:"places", open:true,
+  q:"Name a country with no sea coast",
+  rule:"Landlocked sovereign states (the Caspian is not counted as a sea)", src:"Wikipedia: Landlocked country", asOf:"2026-12",
+  count:46,
+  a:{
+   1:["Switzerland","Austria","Afghanistan","Vatican City|Holy See|Vatican","Ethiopia","Hungary","Zimbabwe"],
+   2:["Uganda","Czechia|Czech Republic","Serbia","Nepal","Bolivia","Paraguay","Mali","Chad","Niger","Luxembourg","Zambia"],
+   3:["Rwanda","Mongolia","Laos","Azerbaijan","Armenia","Kazakhstan","Uzbekistan","Belarus","Slovenia","Slovakia|Slovak Republic","North Macedonia|Macedonia","Kosovo"],
+   4:["Moldova","Andorra","Liechtenstein","San Marino","Bhutan","Burkina Faso|Burkina","Botswana","Lesotho","Eswatini|Swaziland"],
+   5:["Malawi","Burundi","South Sudan","Central African Republic|CAR","Kyrgyzstan|Kyrgyz Republic","Tajikistan","Turkmenistan"]
+  },
+  ask:{},
+  no:{}},
+
+{ id:"open-country-king", d:"places", open:true,
+  q:"Name a country with a king, queen or other monarch",
+  rule:"Current monarchies, including Commonwealth realms, emirates, sultanates, Andorra and Vatican City", src:"Wikipedia: Monarchy", asOf:"2026-12",
+  count:43,
+  a:{
+   1:["United Kingdom|UK|Great Britain|Britain","Canada","Australia","Japan","Spain","New Zealand"],
+   2:["Netherlands|Holland","Sweden","Norway","Jamaica","Denmark","Thailand","Belgium","Morocco","Saudi Arabia","Vatican City|Holy See|Vatican","Malaysia"],
+   3:["United Arab Emirates|UAE","Bahamas","Jordan","Monaco","Luxembourg","Qatar","Kuwait","Oman","Cambodia","Belize","Andorra"],
+   4:["Liechtenstein","Bahrain","Brunei","Bhutan","Lesotho","Eswatini|Swaziland","Grenada","Saint Lucia|St Lucia","Antigua and Barbuda|Antigua|Antigua Barbuda"],
+   5:["Saint Vincent and the Grenadines|St Vincent and the Grenadines|Saint Vincent|St Vincent","Saint Kitts and Nevis|St Kitts and Nevis|Saint Kitts|St Kitts","Papua New Guinea|PNG","Tonga","Solomon Islands","Tuvalu"]
+  },
+  ask:{},
+  no:{"england":"England is part of the United Kingdom","scotland":"Scotland is part of the United Kingdom","wales":"Wales is part of the United Kingdom"}},
+
+{ id:"open-country-starflag", d:"places", open:true,
+  q:"Name a country with a star on its flag",
+  rule:"National or state flag shows a star shape, small ones in a coat of arms included; suns do not count", src:"Wikipedia: Gallery of sovereign state flags", asOf:"2026-12",
+  count:71,
+  a:{
+   1:["United States|United States of America|USA|US|America","Australia","China","Brazil","New Zealand","Turkey|Turkiye","Cuba","Pakistan","North Korea","Vietnam|Viet Nam","Chile"],
+   2:["Morocco","Israel","Philippines","Somalia","Ghana","Ethiopia","Malaysia","Singapore","Algeria","Venezuela","Syria","Croatia","Zimbabwe","Cameroon","Libya","Tunisia","Jordan"],
+   3:["Panama","Bolivia","Paraguay","Angola","Senegal","Democratic Republic of the Congo|DR Congo|DRC|Congo Kinshasa|Democratic Republic of Congo","Mozambique","Myanmar|Burma","Honduras","Azerbaijan","Uzbekistan","Slovenia","Bosnia and Herzegovina|Bosnia|Bosnia Herzegovina","Kosovo","Moldova","Liberia","Burkina Faso|Burkina","Togo"],
+   4:["Mauritania","Burundi","South Sudan","Central African Republic|CAR","Djibouti","Cape Verde|Cabo Verde","Guinea-Bissau","Equatorial Guinea","Sao Tome and Principe|Sao Tome","Comoros","Suriname","Grenada","Dominica","Saint Kitts and Nevis|St Kitts and Nevis|Saint Kitts|St Kitts"],
+   5:["Tajikistan","Turkmenistan","Timor-Leste|East Timor","Papua New Guinea|PNG","Samoa","Solomon Islands","Tuvalu","Nauru","Marshall Islands","Micronesia|Federated States of Micronesia","Costa Rica"]
+  },
+  ask:{},
+  no:{"japan":"That is a sun disc, not a star","argentina":"That is a sun, not a star","uruguay":"That is a sun, not a star","taiwan":"That is a sun, not a star","nepal":"Those are a moon and a sun, not stars"}},
+
+{ id:"open-name-ends-a", d:"places", open:true,
+  q:"Name a country that ends with the letter A",
+  rule:"Common English name ends in A (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:77,
+  a:{
+   1:["America","Canada","Australia","China","India","Russia|Russian Federation","Argentina","South Africa","Nigeria","Kenya","Jamaica","Cuba"],
+   2:["South Korea","North Korea","Austria","Colombia","Saudi Arabia","Indonesia","Somalia","Ghana","Ethiopia","Malaysia","Algeria","Venezuela","Syria","Croatia","Romania","Uganda","Tanzania","Libya","Tunisia"],
+   3:["Panama","Czechia","Serbia","Bulgaria","Albania","Bolivia","Costa Rica","Guatemala","Sri Lanka","Angola","Malta","Zambia","Rwanda","Mongolia","Cambodia","Burma","Nicaragua","Armenia","Georgia"],
+   4:["Estonia","Latvia","Lithuania","Slovenia","Slovakia|Slovak Republic","Bosnia and Herzegovina|Bosnia|Bosnia Herzegovina","North Macedonia|Macedonia","Moldova","Andorra","Namibia","Liberia","Guinea","Gambia","Burkina","Eritrea"],
+   5:["Mauritania","Botswana","Equatorial Guinea","Guyana","Grenada","Saint Lucia|St Lucia","Antigua and Barbuda|Antigua|Antigua Barbuda","Dominica","Papua New Guinea|PNG","Samoa","Tonga","Micronesia|Federated States of Micronesia"]
+  },
+  ask:{"korea":"Which Korea? North or South"},
+  no:{"united states":"United States does not fit the rule. Try the other name","czech republic":"Czech Republic does not fit the rule. Try the other name","myanmar":"Myanmar does not fit the rule. Try the other name","burkina faso":"Burkina Faso does not fit the rule. Try the other name"}},
+
+{ id:"open-name-vowel", d:"places", open:true,
+  q:"Name a country that starts with A, E, I, O or U",
+  rule:"Common English name starts with a vowel (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:37,
+  a:{
+   1:["United States|America|United States of America|USA|US","United Kingdom|UK","Australia","Italy","India","Egypt"],
+   2:["Argentina","Ireland|Republic of Ireland","Iceland","Austria","Iran","Iraq","Israel","Indonesia","Ukraine"],
+   3:["Afghanistan","Ethiopia","Algeria","United Arab Emirates|UAE","Uganda","Albania","Ecuador","Uruguay","Angola"],
+   4:["Ivory Coast","Oman","El Salvador","Azerbaijan","Armenia","Uzbekistan","Estonia"],
+   5:["Andorra","Eritrea","Eswatini","Equatorial Guinea","Antigua and Barbuda|Antigua|Antigua Barbuda","East Timor"]
+  },
+  ask:{},
+  no:{"great britain":"Great Britain does not fit the rule. Try the other name","britain":"Britain does not fit the rule. Try the other name","cote divoire":"Cote d'Ivoire does not fit the rule. Try the other name","swaziland":"Swaziland does not fit the rule. Try the other name","timor leste":"Timor-Leste does not fit the rule. Try the other name"}},
+
+{ id:"open-name-has-u", d:"places", open:true,
+  q:"Name a country with the letter U in it",
+  rule:"Common English name contains a U (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:61,
+  a:{
+   1:["United States|United States of America|USA|US","United Kingdom|UK","Australia","Russia|Russian Federation","South Africa","Turkey|Turkiye","Portugal","Cuba","South Korea"],
+   2:["Belgium","Austria","Peru","Saudi Arabia","Ukraine","Sudan","United Arab Emirates|UAE","Venezuela","Hungary","Uganda","Tunisia","Czech Republic","Bulgaria","Ecuador","Uruguay"],
+   3:["Paraguay","Guatemala","Luxembourg","Cyprus","Dominican Republic|Dom Rep","Democratic Republic of the Congo|DRC|Congo Kinshasa|Democratic Republic of Congo","Mozambique","Kuwait","Burma","Honduras","Nicaragua","Uzbekistan","Belarus","Lithuania","Brunei","Bhutan"],
+   4:["Mauritius","Guinea","Burkina Faso|Burkina","Mauritania","Burundi","Republic of the Congo|Congo Brazzaville|Republic of Congo","South Sudan","Central African Republic|CAR","Djibouti","Guinea-Bissau","Equatorial Guinea","Guyana"],
+   5:["Suriname","Saint Lucia|St Lucia","Antigua and Barbuda|Antigua|Antigua Barbuda","Turkmenistan","Papua New Guinea|PNG","Vanuatu","Tuvalu","Nauru","Palau"]
+  },
+  ask:{},
+  no:{"america":"America does not fit the rule. Try the other name","great britain":"Great Britain does not fit the rule. Try the other name","britain":"Britain does not fit the rule. Try the other name","czechia":"Czechia does not fit the rule. Try the other name","dr congo":"DR Congo does not fit the rule. Try the other name","myanmar":"Myanmar does not fit the rule. Try the other name","congo":"Congo does not fit the rule. Try the other name"}},
+
+{ id:"open-name-has-o", d:"places", open:true,
+  q:"Name a country with the letter O in it",
+  rule:"Common English name contains an O (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:68,
+  a:{
+   1:["United Kingdom|UK","Mexico","South Africa","Portugal","Holland","Norway","South Korea","North Korea","Poland","Colombia"],
+   2:["Morocco","Indonesia","Somalia","Ethiopia","Singapore","Lebanon","Croatia","Romania","Cameroon","Jordan","Ecuador","Bolivia","Costa Rica","Angola","Monaco","Luxembourg","Dominican Republic|Dom Rep"],
+   3:["Trinidad and Tobago|Trinidad Tobago","Democratic Republic of the Congo|DR Congo|DRC|Congo Kinshasa|Democratic Republic of Congo","Mozambique","Ivory Coast|Cote d'Ivoire","Barbados","Mongolia","Oman","Cambodia","Laos","Honduras","El Salvador","Georgia","Estonia","Slovenia","Slovakia|Slovak Republic","Bosnia and Herzegovina|Bosnia|Bosnia Herzegovina","North Macedonia|Macedonia"],
+   4:["Montenegro","Kosovo","Moldova","Andorra","San Marino","Sierra Leone","Burkina Faso","Togo","Gabon","Botswana","Lesotho","Republic of the Congo|Congo|Congo Brazzaville|Republic of Congo","South Sudan","Djibouti"],
+   5:["Cabo Verde","Equatorial Guinea","Sao Tome and Principe|Sao Tome","Comoros","Dominica","Timor-Leste|East Timor","Samoa","Tonga","Solomon Islands","Micronesia|Federated States of Micronesia"]
+  },
+  ask:{},
+  no:{"great britain":"Great Britain does not fit the rule. Try the other name","britain":"Britain does not fit the rule. Try the other name","netherlands":"Netherlands does not fit the rule. Try the other name","trinidad":"Trinidad does not fit the rule. Try the other name","burkina":"Burkina does not fit the rule. Try the other name","cape verde":"Cape Verde does not fit the rule. Try the other name"}},
+
+{ id:"open-name-no-a", d:"places", open:true,
+  q:"Name a country with no letter A",
+  rule:"Common English name has no A anywhere (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:35,
+  a:{
+   1:["United Kingdom|UK","Mexico","Egypt","Greece","Turkey|Turkiye"],
+   2:["Sweden","Belgium","Chile","Peru","Morocco","Philippines","Czech Republic","Niger","Luxembourg"],
+   3:["Cyprus","Fiji","DR Congo","Cote d'Ivoire","Yemen","Belize","Montenegro","Kosovo","Liechtenstein"],
+   4:["Brunei","Seychelles","Benin","Togo","Lesotho","Burundi","Republic of the Congo|Congo|Congo Brazzaville|Republic of Congo"],
+   5:["Djibouti","Comoros","St Vincent","St Kitts","Timor-Leste"]
+  },
+  ask:{},
+  no:{"great britain":"Great Britain does not fit the rule. Try the other name","britain":"Britain does not fit the rule. Try the other name","czechia":"Czechia does not fit the rule. Try the other name","democratic republic of the congo":"Democratic Republic of the Congo does not fit the rule. Try the other name","ivory coast":"Ivory Coast does not fit the rule. Try the other name","saint vincent and the grenadines":"Saint Vincent and the Grenadines does not fit the rule. Try the other name","st vincent and the grenadines":"St Vincent and the Grenadines does not fit the rule. Try the other name","saint vincent":"Saint Vincent does not fit the rule. Try the other name","saint kitts and nevis":"Saint Kitts and Nevis does not fit the rule. Try the other name","st kitts and nevis":"St Kitts and Nevis does not fit the rule. Try the other name","saint kitts":"Saint Kitts does not fit the rule. Try the other name","east timor":"East Timor does not fit the rule. Try the other name"}},
+
+{ id:"open-name-words", d:"places", open:true,
+  q:"Name a country with two or more words",
+  rule:"Name of two or more words; hyphenated words count separately (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:38,
+  a:{
+   1:["United States|United States of America|USA|US","United Kingdom|Great Britain|UK","South Africa","New Zealand","South Korea","North Korea"],
+   2:["Viet Nam","Saudi Arabia","Vatican City|Holy See","United Arab Emirates|UAE","Czech Republic","Costa Rica","Sri Lanka","Dominican Republic|Dom Rep","Trinidad and Tobago|Trinidad Tobago"],
+   3:["Democratic Republic of the Congo|DR Congo|DRC|Congo Kinshasa|Democratic Republic of Congo","Ivory Coast|Cote d'Ivoire","El Salvador","Bosnia and Herzegovina|Bosnia Herzegovina","North Macedonia","San Marino","Sierra Leone","Burkina Faso","Republic of the Congo|Congo Brazzaville|Republic of Congo","South Sudan"],
+   4:["Central African Republic|CAR","Cape Verde|Cabo Verde","Guinea-Bissau","Equatorial Guinea","Sao Tome and Principe|Sao Tome","Saint Lucia|St Lucia","Antigua and Barbuda|Antigua Barbuda"],
+   5:["Saint Vincent and the Grenadines|St Vincent and the Grenadines|Saint Vincent|St Vincent","Saint Kitts and Nevis|St Kitts and Nevis|Saint Kitts|St Kitts","Timor-Leste|East Timor","Papua New Guinea|PNG","Solomon Islands","Marshall Islands"]
+  },
+  ask:{"korea":"Which Korea? North or South"},
+  no:{"america":"America does not fit the rule. Try the other name","britain":"Britain does not fit the rule. Try the other name","vatican":"Vatican does not fit the rule. Try the other name","czechia":"Czechia does not fit the rule. Try the other name","trinidad":"Trinidad does not fit the rule. Try the other name","bosnia":"Bosnia does not fit the rule. Try the other name","macedonia":"Macedonia does not fit the rule. Try the other name","burkina":"Burkina does not fit the rule. Try the other name","congo":"Congo does not fit the rule. Try the other name","antigua":"Antigua does not fit the rule. Try the other name"}},
+
+{ id:"open-name-long", d:"places", open:true,
+  q:"Name a country with 10 or more letters",
+  rule:"Common English name has at least 10 letters; spaces and hyphens not counted (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:52,
+  a:{
+   1:["United States|United States of America|USA|US","United Kingdom|Great Britain|UK","South Africa","New Zealand","Netherlands","Switzerland","South Korea","North Korea"],
+   2:["Saudi Arabia","Philippines","Afghanistan","Vatican City|Holy See","Madagascar","United Arab Emirates|UAE","Czech Republic","Bangladesh","Luxembourg","Dominican Republic|Dom Rep","Trinidad and Tobago|Trinidad Tobago","Democratic Republic of the Congo|DRC|Congo Kinshasa|Democratic Republic of Congo","Mozambique"],
+   3:["Ivory Coast|Cote d'Ivoire","El Salvador","Azerbaijan","Kazakhstan","Uzbekistan","Bosnia and Herzegovina|Bosnia Herzegovina","North Macedonia","Montenegro","Liechtenstein","Seychelles","Sierra Leone","Burkina Faso","Mauritania"],
+   4:["Republic of the Congo|Congo Brazzaville|Republic of Congo","South Sudan","Central African Republic|CAR","Guinea-Bissau","Equatorial Guinea","Sao Tome and Principe","Saint Lucia","Antigua and Barbuda|Antigua Barbuda","Saint Vincent and the Grenadines|St Vincent and the Grenadines|Saint Vincent","Saint Kitts and Nevis|St Kitts and Nevis|Saint Kitts"],
+   5:["Kyrgyzstan|Kyrgyz Republic","Tajikistan","Turkmenistan","Timor-Leste","Papua New Guinea|PNG","Solomon Islands","Marshall Islands","Micronesia|Federated States of Micronesia"]
+  },
+  ask:{},
+  no:{"america":"America does not fit the rule. Try the other name","britain":"Britain does not fit the rule. Try the other name","holland":"Holland does not fit the rule. Try the other name","vatican":"Vatican does not fit the rule. Try the other name","czechia":"Czechia does not fit the rule. Try the other name","trinidad":"Trinidad does not fit the rule. Try the other name","dr congo":"DR Congo does not fit the rule. Try the other name","bosnia":"Bosnia does not fit the rule. Try the other name","macedonia":"Macedonia does not fit the rule. Try the other name","burkina":"Burkina does not fit the rule. Try the other name","congo":"Congo does not fit the rule. Try the other name","sao tome":"Sao Tome does not fit the rule. Try the other name","st lucia":"St Lucia does not fit the rule. Try the other name","antigua":"Antigua does not fit the rule. Try the other name","st vincent":"St Vincent does not fit the rule. Try the other name","st kitts":"St Kitts does not fit the rule. Try the other name","east timor":"East Timor does not fit the rule. Try the other name"}},
+
+{ id:"open-name-short", d:"places", open:true,
+  q:"Name a country with 6 letters or fewer",
+  rule:"Common English name has 6 letters or fewer (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:69,
+  a:{
+   1:["France","Canada","China","Japan","Brazil","Italy","Spain","India","Mexico","Egypt"],
+   2:["Russia|Russian Federation","Greece","Turkey","Kenya","Sweden","Norway","Cuba","Poland","Chile","Peru","Iran","Iraq","Israel","Sudan","Ghana","Haiti","Syria","Uganda"],
+   3:["Libya","Jordan","Panama","Serbia","Nepal","Mali","Chad","Niger","Angola","Monaco","Malta","Cyprus","Fiji","Zambia","Rwanda","Taiwan","Qatar"],
+   4:["Kuwait","Oman","Yemen","Burma","Laos","Belize","Latvia","Bosnia","Kosovo","Brunei","Bhutan","Guinea","Gambia","Benin"],
+   5:["Togo","Gabon","Malawi","Congo","Guyana","Samoa","Tonga","Tuvalu","Nauru","Palau"]
+  },
+  ask:{},
+  no:{"turkiye":"Turkiye does not fit the rule. Try the other name","myanmar":"Myanmar does not fit the rule. Try the other name","bosnia and herzegovina":"Bosnia and Herzegovina does not fit the rule. Try the other name","bosnia herzegovina":"Bosnia Herzegovina does not fit the rule. Try the other name","republic of the congo":"Republic of the Congo does not fit the rule. Try the other name"}},
+
+{ id:"open-name-ends-vowel-not-a", d:"places", open:true,
+  q:"Name a country that ends with E, I, O or U",
+  rule:"Common English name ends in E, I, O or U (197 countries: 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo)", src:"Wikipedia: List of sovereign states", asOf:"2026-12",
+  count:43,
+  a:{
+   1:["France","Mexico","Greece","Turkiye","Chile","Peru"],
+   2:["Morocco","Ukraine","Singapore","Haiti","Zimbabwe","Mali","Monaco","Fiji","Trinidad and Tobago|Trinidad Tobago","Democratic Republic of the Congo|DR Congo|DRC|Congo Kinshasa|Democratic Republic of Congo","Mozambique"],
+   3:["Cote d'Ivoire","Belize","Montenegro","Kosovo","San Marino","Brunei","Sierra Leone","Burkina Faso","Togo","Lesotho","Eswatini"],
+   4:["Malawi","Burundi","Republic of the Congo|Congo|Congo Brazzaville|Republic of Congo","Djibouti","Cape Verde|Cabo Verde","Guinea-Bissau","Sao Tome and Principe|Sao Tome","Suriname","Timor-Leste"],
+   5:["Palestine|State of Palestine","Vanuatu","Kiribati","Tuvalu","Nauru","Palau"]
+  },
+  ask:{},
+  no:{"turkey":"Turkey does not fit the rule. Try the other name","trinidad":"Trinidad does not fit the rule. Try the other name","ivory coast":"Ivory Coast does not fit the rule. Try the other name","burkina":"Burkina does not fit the rule. Try the other name","swaziland":"Swaziland does not fit the rule. Try the other name","east timor":"East Timor does not fit the rule. Try the other name"}},
+
+{ id:"open-us-state", d:"places", open:true,
+  q:"Name a US state",
+  rule:"The 50 states", src:"Wikipedia: List of states of the United States", asOf:"2026-12",
+  count:50,
+  a:{
+   1:["California","Texas","New York","Florida","Hawaii","Alaska","Washington","Nevada"],
+   2:["Colorado","Arizona","Illinois","Georgia","Massachusetts","New Jersey","Ohio","Michigan","Pennsylvania","Virginia","Tennessee","Utah"],
+   3:["Oregon","North Carolina","Louisiana","Alabama","Kentucky","Kansas","Montana","Minnesota","Indiana","Mississippi","Missouri","Wisconsin","Oklahoma"],
+   4:["South Carolina","Maryland","Connecticut","Arkansas","Iowa","New Mexico","Maine","Idaho","Wyoming","Nebraska"],
+   5:["West Virginia","North Dakota","South Dakota","New Hampshire","Vermont","Delaware","Rhode Island"]
+  },
+  ask:{},
+  no:{"washington dc":"Washington, D.C. is not a state","puerto rico":"Puerto Rico is a territory, not a state","guam":"Guam is a territory, not a state"}},
+
+{ id:"open-capital-any", d:"places", open:true,
+  q:"Name a capital city",
+  rule:"National capitals of the 197 countries, including second or seat-of-government capitals", src:"Wikipedia: List of national capitals", asOf:"2026-12",
+  count:212,
+  a:{
+   1:["London","Paris","Washington, D.C.|Washington DC|Washington District of Columbia|Washington|DC","Tokyo","Rome","Berlin","Madrid","Beijing|Peking","Moscow","Cairo","Canberra","Ottawa","Dublin","Athens","Amsterdam","Lisbon","Mexico City","Seoul","Bangkok","New Delhi|Delhi","Brasília","Buenos Aires","Havana","Stockholm","Oslo","Copenhagen","Vienna","Brussels","Kingston","Wellington","Helsinki","Bern|Berne"],
+   2:["Warsaw","Prague","Budapest","Reykjavik","Baghdad","Tehran","Kabul","Jerusalem","Islamabad","Pyongyang","Lima","Santiago","Bogotá","Nairobi","Abuja","Pretoria","Cape Town","Ankara","Hanoi","Kyiv|Kiev","Manila","Jakarta","Singapore|Singapore City","Kuala Lumpur","Riyadh","Abu Dhabi","Doha","Caracas","Monaco","Vatican City","Luxembourg|Luxembourg City","Valletta","Nicosia","Zagreb","Belgrade","Bucharest","Sofia","Tirana","Sarajevo","Damascus","Beirut","Amman","Kathmandu","Dhaka","Accra","Addis Ababa","Algiers","Tunis","Tripoli","Rabat","Mogadishu","Khartoum","Kampala"],
+   3:["Dakar","Kinshasa","Antananarivo","Quito","Montevideo","La Paz","Sucre","Asunción","Panama City","San José","Port-au-Prince","Santo Domingo","Nassau","Port of Spain","Bridgetown","Taipei","Ulaanbaatar|Ulan Bator","Phnom Penh","Vientiane","Naypyidaw|Nay Pyi Taw","Colombo","Sri Jayawardenepura Kotte|Kotte|Sri Jayawardenepura","Muscat","Kuwait City","Manama","Sanaa|Sana'a","Tbilisi","Yerevan","Baku","Astana|Nur-Sultan","Tashkent","Bishkek","Dushanbe","Ashgabat","Thimphu","Malé","Bandar Seri Begawan","Dili","Ramallah|East Jerusalem","Minsk","Tallinn","Riga","Vilnius","Bratislava","Ljubljana","Skopje","Podgorica","Cetinje","Chișinău|Kishinev","Pristina|Prishtina","Andorra la Vella|Andorra","Vaduz","San Marino"],
+   4:["Bloemfontein","Putrajaya","The Hague","Nusantara","Valparaíso","Abidjan","Yamoussoukro","Cotonou","Porto-Novo","Dar es Salaam","Dodoma","Harare","Lusaka","Luanda","Maputo","Windhoek","Gaborone","Maseru","Mbabane","Lobamba","Lilongwe","Kigali","Gitega","Bujumbura","Juba","Asmara","Djibouti|Djibouti City","N'Djamena","Niamey","Bamako","Ouagadougou","Conakry","Freetown","Monrovia","Lomé","Yaoundé","Libreville","Brazzaville","Bangui","Malabo","Ciudad de la Paz","São Tomé"],
+   5:["Praia","Bissau","Banjul","Nouakchott","Moroni","Port Louis","Victoria","Tegucigalpa","Managua","San Salvador","Guatemala City","Belmopan","Georgetown","Paramaribo","St. George's|Saint George's","Castries","St. John's|Saint John's","Roseau","Kingstown","Basseterre","Suva","Apia","Nukuʻalofa","Port Moresby","Port Vila","Honiara","Tarawa|South Tarawa","Funafuti","Yaren","Ngerulmud|Melekeok","Majuro","Palikir"]
+  },
+  ask:{},
+  no:{"sydney":"Australia's capital is Canberra","new york":"The US capital is Washington, D.C.","toronto":"Canada's capital is Ottawa","rio de janeiro":"Brazil's capital is Brasília","istanbul":"Turkey's capital is Ankara","dubai":"The UAE capital is Abu Dhabi","tel aviv":"Tel Aviv is not counted as a capital here","edinburgh":"Only capitals of sovereign countries count"}}
 ]);

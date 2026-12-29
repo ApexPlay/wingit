@@ -9,7 +9,7 @@ var vm = require('vm');
 var Match = require('./match.js');
 var Deck = require('./deck.js');
 
-var SIZES = { places: 104, science: 100, past: 96, culture: 97, play: 99 };
+var SIZES = { places: 124, science: 120, past: 116, culture: 117, play: 119 };
 var DOMAINS = Object.keys(SIZES);
 var SHARES = [15, 25, 25, 20, 15];
 
@@ -166,17 +166,38 @@ if (!only) {
   ['landlocked-africa', 'equator', 'presidents', 'star-wars', 'amino-acids'].forEach(function (id) {
     ok(ids.has(id), 'bank', 'prompt "' + id + '" (used by a fixed case) is missing');
   });
-  ok(bank.length === 496, 'bank', 'expected 496 prompts, got ' + bank.length);
+  ok(bank.length === 596, 'bank', 'expected 596 prompts, got ' + bank.length);
+  DOMAINS.forEach(function (d) {
+    var n = bank.filter(function (p) { return p && p.d === d && p.open; }).length;
+    ok(n === 20, 'bank', d + ' should have 20 open prompts, has ' + n);
+  });
   DOMAINS.forEach(function (d) {
     var n = bank.filter(function (p) { return p && p.d === d; }).length;
     ok(n === SIZES[d], 'bank', d + ' should have ' + SIZES[d] + ' prompts, has ' + n);
   });
 
-  if (bank.length >= 496) {
+  if (bank.length >= 596) {
     var blocked = new Set(Deck.BLOCKED);
     ok(blocked.size === Deck.BLOCKED.length, 'deck', 'blocked list has duplicates');
     Deck.BLOCKED.forEach(function (id) { ok(ids.has(id), 'deck', 'blocked id "' + id + '" is not in the bank'); });
-    var open = bank.filter(function (p) { return !blocked.has(p.id); });
+    var familiar = new Set(Deck.FAMILIAR);
+    ok(familiar.size === Deck.FAMILIAR.length, 'deck', 'familiar list has duplicates');
+    Deck.FAMILIAR.forEach(function (id) {
+      ok(ids.has(id) && !blocked.has(id), 'deck', 'familiar id "' + id + '" is blocked or not in the bank');
+    });
+    var pools = [
+      { name: 'open', size: Deck.OPEN, list: bank.filter(function (p) { return p.open && !blocked.has(p.id); }) },
+      { name: 'familiar', size: 10 - Deck.OPEN, list: bank.filter(function (p) { return !p.open && familiar.has(p.id); }) }
+    ];
+    var dealable = new Set();
+    pools.forEach(function (pool) { pool.list.forEach(function (p) { dealable.add(p.id); }); });
+    ok(Deck.OPEN === 7, 'deck', 'seven of each game should be open prompts');
+
+    // A save from before the open prompts, listing every older id.
+    var older = bank.filter(function (p) { return !p.open; }).map(function (p) { return p.id; });
+    var upgraded = Deck.deal(bank, older);
+    ok(upgraded.hand.length === 10 && upgraded.used.every(function (id) { return dealable.has(id); }),
+      'deck', 'old save does not deal a full game');
 
     // Old save data that lists blocked ids must not bring them back.
     var old = Deck.deal(bank, Deck.BLOCKED.slice());
@@ -186,9 +207,9 @@ if (!only) {
     var used = [];
     var seen = new Set();
     var last = new Set();
+    // What each pool has dealt in its current round.
+    var rounds = pools.map(function () { return new Set(); });
     for (var game = 0; game < 300; game++) {
-      var before = new Set(used);
-      var fresh = open.filter(function (p) { return !before.has(p.id); }).length;
       var deal = Deck.deal(bank, used);
       var hand = deal.hand.map(function (p) { return p.id; });
       var where = 'deck game ' + game;
@@ -197,15 +218,24 @@ if (!only) {
       ok(new Set(deal.hand.map(function (p) { return p.d; })).size >= 4, where, 'has fewer than 4 domains');
       ok(hand.every(function (id) { return !last.has(id); }), where, 'repeats from the game before');
       ok(hand.every(function (id) { return !blocked.has(id); }), where, 'deals a blocked prompt');
-      if (fresh >= 10) {
-        ok(hand.every(function (id) { return !before.has(id); }), where, 'repeats before the bank runs out');
-      } else {
-        open.forEach(function (p) { if (!before.has(p.id)) ok(hand.indexOf(p.id) >= 0, where, p.id + ' was skipped'); });
-      }
+      ok(hand.every(function (id) { return dealable.has(id); }), where, 'deals an unfamiliar prompt');
+      pools.forEach(function (pool, i) {
+        var mine = hand.filter(function (id) { return pool.list.some(function (p) { return p.id === id; }); });
+        ok(mine.length === pool.size, where, 'needs ' + pool.size + ' ' + pool.name + ' prompts, has ' + mine.length);
+        var left = pool.list.length - rounds[i].size;
+        var again = mine.filter(function (id) { return rounds[i].has(id); });
+        if (left >= pool.size) {
+          ok(!again.length, where, 'repeats before the ' + pool.name + ' pool runs out: ' + again);
+          mine.forEach(function (id) { rounds[i].add(id); });
+        } else {
+          ok(mine.length - again.length === left, where, 'skips the last of the ' + pool.name + ' pool');
+          rounds[i] = new Set(mine);
+        }
+      });
       hand.forEach(function (id) { seen.add(id); });
       last = new Set(hand);
     }
-    ok(seen.size === open.length, 'deck', 'some prompts are never dealt');
+    ok(seen.size === dealable.size, 'deck', 'some prompts are never dealt');
   }
 }
 
