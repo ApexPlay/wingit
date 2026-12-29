@@ -5,6 +5,14 @@
   var DOMAINS = ['places', 'science', 'past', 'culture', 'play'];
   var HAND = 10;
 
+  // Never dealt: nothing unsuitable for a 13 year old, in questions or answers.
+  // The prompts stay in bank/*.js.
+  var BLOCKED = [
+    'deadly-sins', 'inferno-circles', 'poker', 'major-arcana', 'mortal-kombat',
+    'asoiaf', 'starks', 'endless', 'kubrick', 'die-hard', 'alien', 'terminator',
+    'mad-max', 'game-awards-goty', 'nolan', 'wes-anderson'
+  ];
+
   function shuffle(list, random) {
     for (var i = list.length - 1; i > 0; i--) {
       var j = Math.floor(random() * (i + 1));
@@ -34,6 +42,8 @@
   // Nothing repeats until every prompt has been dealt.
   function deal(bank, used, random) {
     random = random || Math.random;
+    // Old save data may list blocked ids; they drop out of the new list.
+    bank = bank.filter(function (p) { return BLOCKED.indexOf(p.id) < 0; });
     var seen = new Set(used || []);
     var fresh = bank.filter(function (p) { return !seen.has(p.id); });
     var hand, next;
@@ -52,7 +62,7 @@
     return { hand: shuffle(hand, random), used: next };
   }
 
-  var api = { deal: deal, HAND: HAND };
+  var api = { deal: deal, HAND: HAND, BLOCKED: BLOCKED };
   if (typeof window !== 'undefined') window.Deck = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

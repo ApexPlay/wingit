@@ -173,12 +173,22 @@ if (!only) {
   });
 
   if (bank.length >= 496) {
+    var blocked = new Set(Deck.BLOCKED);
+    ok(blocked.size === Deck.BLOCKED.length, 'deck', 'blocked list has duplicates');
+    Deck.BLOCKED.forEach(function (id) { ok(ids.has(id), 'deck', 'blocked id "' + id + '" is not in the bank'); });
+    var open = bank.filter(function (p) { return !blocked.has(p.id); });
+
+    // Old save data that lists blocked ids must not bring them back.
+    var old = Deck.deal(bank, Deck.BLOCKED.slice());
+    ok(old.hand.every(function (p) { return !blocked.has(p.id); }) && old.used.every(function (id) { return !blocked.has(id); }),
+      'deck', 'old save brings back a blocked prompt');
+
     var used = [];
     var seen = new Set();
     var last = new Set();
     for (var game = 0; game < 300; game++) {
       var before = new Set(used);
-      var fresh = bank.filter(function (p) { return !before.has(p.id); }).length;
+      var fresh = open.filter(function (p) { return !before.has(p.id); }).length;
       var deal = Deck.deal(bank, used);
       var hand = deal.hand.map(function (p) { return p.id; });
       var where = 'deck game ' + game;
@@ -186,15 +196,16 @@ if (!only) {
       ok(hand.length === 10 && new Set(hand).size === 10, where, 'needs 10 different prompts');
       ok(new Set(deal.hand.map(function (p) { return p.d; })).size >= 4, where, 'has fewer than 4 domains');
       ok(hand.every(function (id) { return !last.has(id); }), where, 'repeats from the game before');
+      ok(hand.every(function (id) { return !blocked.has(id); }), where, 'deals a blocked prompt');
       if (fresh >= 10) {
         ok(hand.every(function (id) { return !before.has(id); }), where, 'repeats before the bank runs out');
       } else {
-        bank.forEach(function (p) { if (!before.has(p.id)) ok(hand.indexOf(p.id) >= 0, where, p.id + ' was skipped'); });
+        open.forEach(function (p) { if (!before.has(p.id)) ok(hand.indexOf(p.id) >= 0, where, p.id + ' was skipped'); });
       }
       hand.forEach(function (id) { seen.add(id); });
       last = new Set(hand);
     }
-    ok(seen.size === bank.length, 'deck', 'some prompts are never dealt');
+    ok(seen.size === open.length, 'deck', 'some prompts are never dealt');
   }
 }
 

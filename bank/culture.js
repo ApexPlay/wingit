@@ -464,17 +464,17 @@ window.BANK=(window.BANK||[]).concat([
 
 { id:"mcu", d:"culture",
   q:"Name a Marvel Cinematic Universe film",
-  rule:"Marvel Cinematic Universe films released so far", src:"Wikipedia: List of Marvel Cinematic Universe films", asOf:"2026-12",
-  count:39,
+  rule:"Marvel Cinematic Universe films released so far, rated PG-13 or below", src:"Wikipedia: List of Marvel Cinematic Universe films", asOf:"2026-12",
+  count:38,
   a:{
     1:["Iron Man|iron man 1","Avengers: Endgame|endgame","The Avengers|avengers|avengers 1|avengers assemble|marvels the avengers","Black Panther","Avengers: Infinity War|infinity war","Thor|thor 1"],
     2:["Captain America: The First Avenger|first avenger|captain america 1|captain america","Spider-Man: No Way Home|no way home","Guardians of the Galaxy|guardians of the galaxy 1|gotg","Iron Man 2|iron man two|iron man ii","Iron Man 3|iron man three|iron man iii","Doctor Strange|dr strange","Spider-Man: Homecoming|homecoming","Captain America: Civil War|civil war","Thor: Ragnarok|ragnarok","Avengers: Age of Ultron|age of ultron"],
-    3:["Captain America: The Winter Soldier|winter soldier","Captain Marvel","Ant-Man|antman","Black Widow","Thor: The Dark World|dark world|thor 2","Spider-Man: Far From Home|far from home","Guardians of the Galaxy Vol. 2|guardians of the galaxy 2|guardians of the galaxy vol two|gotg 2","Deadpool & Wolverine|deadpool and wolverine|deadpool 3","Guardians of the Galaxy Vol. 3|guardians of the galaxy 3|gotg 3"],
+    3:["Captain America: The Winter Soldier|winter soldier","Captain Marvel","Ant-Man|antman","Black Widow","Thor: The Dark World|dark world|thor 2","Spider-Man: Far From Home|far from home","Guardians of the Galaxy Vol. 2|guardians of the galaxy 2|guardians of the galaxy vol two|gotg 2","Guardians of the Galaxy Vol. 3|guardians of the galaxy 3|gotg 3"],
     4:["Thor: Love and Thunder|love and thunder|thor 4","Doctor Strange in the Multiverse of Madness|multiverse of madness|doctor strange 2","Black Panther: Wakanda Forever|wakanda forever|black panther 2","Spider-Man: Brand New Day|brand new day","Avengers: Doomsday|doomsday","Ant-Man and the Wasp|antman and the wasp|ant man 2","The Incredible Hulk|incredible hulk|hulk","Shang-Chi and the Legend of the Ten Rings|shang chi"],
     5:["Eternals|the eternals","The Marvels|marvels","Ant-Man and the Wasp: Quantumania|quantumania|ant man 3","Captain America: Brave New World|brave new world|captain america 4","Thunderbolts*|thunderbolts|new avengers","The Fantastic Four: First Steps|fantastic four|fantastic four first steps|first steps"]
   },
   ask:{ "spider man":"Which Spider-Man film? Give its subtitle", "spiderman":"Which Spider-Man film? Give its subtitle" },
-  no:{ "deadpool":"The first Deadpool is not an MCU film", "venom":"Venom is not a Marvel Studios film", "secret wars":"Avengers: Secret Wars is not out yet" } },
+  no:{ "venom":"Venom is not a Marvel Studios film", "secret wars":"Avengers: Secret Wars is not out yet" } },
 
 { id:"nolan", d:"culture",
   q:"Name a feature film directed by Christopher Nolan",

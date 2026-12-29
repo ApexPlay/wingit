@@ -67,7 +67,7 @@ window.BANK=(window.BANK||[]).concat([
       2:["Taurus","Virgo","Libra","Scorpio|scorpius","Sagittarius","Capricorn"],
       3:["Aquarius","Pisces","Dragon","Rat","Tiger","Snake"],
       4:["Horse","Monkey","Dog","Pig|boar","Rabbit|hare"],
-      5:["Rooster|chicken|cock","Ox|cow|buffalo","Goat|sheep|ram"] },
+      5:["Rooster|chicken","Ox|cow|buffalo","Goat|sheep|ram"] },
   ask:{},
   no:{ "ophiuchus":"Ophiuchus is not one of the twelve traditional signs", "cat":"The Chinese zodiac used here has a rabbit, not a cat" } },
 
