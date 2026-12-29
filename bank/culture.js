@@ -1332,18 +1332,16 @@ window.BANK=(window.BANK||[]).concat([
   no:{ "mathematics":"There is no Nobel for mathematics", "maths":"There is no Nobel for mathematics" } },
 
 { id:"mother-sauces", d:"culture",
-  q:"Name one of the five French mother sauces",
-  rule:"The five as usually listed today", src:"Wikipedia: French mother sauces", asOf:"2026-12",
-  count:5,
-  a:{
-    1:["Bechamel|white sauce"],
-    2:["Hollandaise"],
-    3:["Veloute"],
-    4:["Tomato|sauce tomate|tomate|tomato sauce"],
-    5:["Espagnole|brown sauce"]
-  },
+  q:"Name a sauce",
+  rule:"Any sauce, dip-style condiment or dressing that goes by a common name", src:"Common English names of sauces", asOf:"2026-12",
+  count:103,
+  a:{ 1:["Ketchup|Tomato ketchup|Catsup","Mayonnaise|Mayo","BBQ|Barbecue|Barbeque|BBQ sauce","Tomato|Tomato sauce|Sauce tomate","Soy|Soya|Soy sauce","Mustard","Gravy","Pesto","Hot sauce","Ranch","Salsa","Bolognese|Ragu","Chocolate","Sweet and sour","Cheese"],
+      2:["Curry","Alfredo","Carbonara","Caramel","Tartar|Tartare","Sriracha","Tabasco","Custard","Cranberry","Apple|Apple sauce","Mint","Marinara","Teriyaki","Chilli|Chili","Sweet chilli|Sweet chili","Garlic","Hollandaise","Béchamel|White sauce","Worcestershire|Worcester","Brown sauce|HP|HP sauce","Buffalo","Honey mustard","Peanut|Satay","Guacamole","Aioli","Vinaigrette"],
+      3:["Caesar|Caesar dressing","Thousand Island","Blue cheese","Tzatziki","Salad cream","Pizza sauce","Burger sauce|Big Mac sauce|Special sauce","Horseradish","Oyster","Fish sauce","Hoisin","Plum","Piri piri|Peri peri","Chimichurri","Tahini","Hummus|Houmous","Wasabi","Arrabbiata","Napoletana|Napoli|Neapolitan","Puttanesca","Vodka sauce","Black bean","Szechuan|Sichuan|Schezwan","Tikka masala","Korma","Enchilada"],
+      4:["Mole","Harissa","Gochujang","Tamari","Ponzu","Velouté","Espagnole","Béarnaise","Mornay","Rémoulade","Demi-glace","Marie Rose|Cocktail sauce|Seafood sauce","Butterscotch","Fudge|Hot fudge","Toffee","Strawberry","Raspberry|Raspberry coulis|Coulis","Bread sauce","Nacho|Nacho cheese","Queso","Steak sauce|A1"],
+      5:["Peppercorn","Mushroom","Butter|Butter sauce","Garlic butter","Sour cream","Relish","Chutney","Yum yum","Sambal","Tamarind","Verde|Salsa verde|Green sauce","Pico de gallo","Frank's|Franks RedHot","Cholula","Maple syrup|Syrup"] },
   ask:{},
-  no:{ "mayonnaise":"Mayonnaise is not one of the five usually listed" } },
+  no:{} },
 
 { id:"chinese-cuisines", d:"culture",
   q:"Name one of the Eight Great Cuisines of China",

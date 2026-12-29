@@ -4,8 +4,9 @@
 
   var DOMAINS = ['places', 'science', 'past', 'culture', 'play'];
   var HAND = 10;
-  // Of each game, this many come from the open prompts (open: true).
-  var OPEN = 7;
+  // Of each game, this many come from the open prompts (open: true): in step
+  // with their share of the dealable prompts, so neither pool repeats much sooner.
+  var OPEN = 3;
 
   // Never dealt: nothing unsuitable for a 13 year old, in questions or answers.
   // The prompts stay in bank/*.js.
@@ -46,7 +47,54 @@
     'rubiks-colors', 'snooker-balls', 'monopoly-colors', 'battleship',
     'pokemon-starters', 'pokemon-types', 'nintendo-home-consoles',
     'playstation-consoles', 'gymnastics-apparatus', 'athletics-field',
-    'golf-scores', 'nba'
+    'golf-scores', 'nba',
+    // Returned after a second review.
+    'canada', 'borders-austria', 'borders-argentina', 'borders-poland',
+    'states-atlantic', 'states-gulf', 'states-great-lakes',
+    'states-mississippi', 'states-13-colonies', 'australia-states',
+    'australia-capitals', 'capitals-se-asia', 'capitals-nordic', 'g20',
+    'pacific-islands', 'landlocked-asia', 'prime-meridian', 'arctic-circle',
+    'black-sea', 'red-sea', 'andes', 'odd-symbols', 'geo-periods',
+    'one-letter-symbols', 'place-elements', 'sky-elements', 'diatomic',
+    'antiquity-metals', 'taxon-ranks', 'kingdoms', 'blood-vessels',
+    'camelids', 'plates', 'si-prefixes', 'simple-machines', 'unit-scientists',
+    'trig', 'vertebrate-groups', 'new-testament', 'royal-houses',
+    'old-testament', 'plagues', 'apostles', 'popes-names', 'peerage',
+    'declaration', 'vice-presidents', 'died-in-office', 'election-losers',
+    'un-founders', 'nato-founders', 'soviet-republics', 'soviet-leaders',
+    'beatles', 'tolkien', 'austen', 'ghibli', 'indiana-jones',
+    'mission-impossible', 'apes', 'doctors', 'michael-jackson', 'holst',
+    'nobel', 'multi-events', 'nfl', 'mlb', 'nhl', 'superbowl-winners',
+    'champions-league-winners', 'womens-worldcup-winners',
+    'worldcup-2026-teams', 'copa-america-winners', 'cricket-worldcup-winners',
+    'baseball-positions', 'basketball-positions', 'scrabble-one-point',
+    'yahtzee', 'tetris', 'trivial-pursuit', 'winter-hosts',
+    'winter-sports-2026', 'rhythmic-apparatus', 'tennis-wimbledon-men',
+    'tennis-wimbledon-women', 'archery-colors', 'boxing-weights',
+    'marathon-majors', 'f1-champions', 'f1-constructors', 'f1-flags',
+    'smash-64', 'monopoly', 'premier-league-2025', 'abba', 'roman-emperors',
+    'si-units', 'arab-league', 'asean', 'beatrix-potter',
+    'rodgers-hammerstein',
+    'borders-turkey', 'borders-iran', 'borders-saudi', 'us-territories',
+    'capitals-oceania', 'and-name', 'portuguese', 'peso', 'rupee',
+    'tropic-cancer', 'tropic-capricorn', 'baltic-sea', 'persian-gulf',
+    'danube', 'nile-basin', 'alkali-metals', 'nucleobases', 'synovial-joints',
+    'sea-turtles', 'penguins', 'rhinos', 'shuttles', 'apollo-landings',
+    'mars-rovers', 'climate-groups', 'platonic', 'si-quantities',
+    'kennedy-siblings', 'tsar-names', 'triumvirs', 'labours', 'pillars',
+    'torah', 'jacob-sons', 'virtues', 'constitution-signers', 'confederacy',
+    'first-amendment', 'dday-beaches', 'warsaw-pact', 'eec-founders',
+    'eu-2004', 'german-chancellors', 'french-presidents', 'bronte', 'orwell',
+    'langdon', 'bennet', 'beyonce', 'romantics', 'laliga-2025',
+    'serie-a-2025', 'bundesliga-2025', 'ligue1-2025', 'afcon-winners',
+    'test-nations', 'cricket-dismissals', 'rugby-positions',
+    'netball-positions', 'chess-champions', 'risk-continents', 'dnd-classes',
+    'dnd-abilities', 'mtg-colors', 'alpine-disciplines',
+    'figure-skating-jumps', 'davis-cup-winners', 'polyhedral-dice',
+    // Rewritten as broader questions under the same id (old saves use the id).
+    'german-states', 'italian-regions', 'french-regions', 'spanish-regions',
+    'swiss-cantons', 'dutch-provinces', 'canada-capitals', 'irish-counties',
+    'sa-provinces', 'colonial-colleges', 'mother-sauces', 'mohs'
   ];
 
   function shuffle(list, random) {

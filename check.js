@@ -191,7 +191,7 @@ if (!only) {
     ];
     var dealable = new Set();
     pools.forEach(function (pool) { pool.list.forEach(function (p) { dealable.add(p.id); }); });
-    ok(Deck.OPEN === 7, 'deck', 'seven of each game should be open prompts');
+    ok(Deck.OPEN === 3, 'deck', 'three of each game should be open prompts');
 
     // A save from before the open prompts, listing every older id.
     var older = bank.filter(function (p) { return !p.open; }).map(function (p) { return p.id; });
