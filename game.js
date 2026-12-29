@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-var VERSION = '1.3';
+var VERSION = '1.4';
 var KEY = 'wingit.v1';
 var TIERS = [
   { name: 'Miss', score: 0, emoji: '❌' },
